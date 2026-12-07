@@ -52,6 +52,10 @@ These are **project-derived design candidates**, not preexisting labels in any d
 
 ### D — Meddies PII — closest names, SYNTHETIC (NOT preferred primary evidence)
 
+> **Additional publisher-card inspection, 2026-12-08:** The 17 public language configurations include `english` (**47,744 rows**) and `french` (**49,757**), **but not Arabic**. The `raw` text and coarse `document_type` field are distinct from the **actual primary PII extraction label**, which is a seven-entity JSON taxonomy; `document_type` is a generated conditioning attribute and could be repurposed only with clearly stated methodology. Language-specific configurations report 16 document types and 10 text formats, including `LAB_RESULT` and `IMAGING_REPORT`. License is `cc-by-nc-4.0`; no automatic use in future commercial DentalFlow integration. Counts for selected document types and template/source group independence remain **unverified**. Official card: https://huggingface.co/datasets/Meddies/meddies-pii .
+>
+
+
 - **Dataset card:** https://huggingface.co/datasets/Meddies/meddies-pii
 - **Labels include:** `LAB_RESULT`, `IMAGING_REPORT` and other document types in multilingual **synthetic** clinical/administrative text.
 - **Many configs and overlapping derived splits:** never sum reported sizes or assume all train/eval/test configs independent. May contain diagnostic label cues in heading/templates.
