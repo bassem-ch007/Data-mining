@@ -124,36 +124,26 @@ Selection criteria: clinical-domain fit, label integrity, actual data-quality op
 - Reproducible seeds, library versions, split strategy, dataset source/checksums, notebook outputs and metrics are essential.
 - Never push real patient data, private emails, credentials or sensitive documents to this **public** repository or public Colab artifacts.
 
-## 7. Knowledge organization (to create progressively; do not generate empty files)
+## 7. Knowledge as linked Agent Skills (created 2026-12-08)
 
-Current root: **project.md** = first stop for scope, progress and decision history.
+**Start at [.agents/skills/INDEX.md](.agents/skills/INDEX.md).** This is the project-wide concept router and 0–3 collision/overlap matrix. Repository AI workflows are described in [AGENTS.md](AGENTS.md).
 
-When lecture material arrives, build:
-- **knowledge/00-index.md** — small navigation: questions → course chapter/page → relevant step → external reference when needed.
-- **knowledge/01-context-data.md** — dataset vocabulary, collection, feature meanings.
-- **knowledge/02-eda-quality.md** — descriptive statistics, distributions, missingness, outliers, duplicates, justified preprocessing.
-- **knowledge/03-feature-engineering.md** — transformation, selection, extraction, leakage precautions.
-- **knowledge/04-predictive-evaluation.md** — algorithms, balancing, splits/CV, metrics, overfitting.
-- **knowledge/05-dentalflow-mapping.md** — exact business requirements versus academic experiments, boundaries and future reuse.
-- **research/dataset-candidates.md** — evidence-based dataset comparison, rejections and selection decision.
-- **decisions.md** — dated decisions with motivation, alternatives and evidence (create when first decision is frozen).
-- **notebooks/** — future Colab notebooks; do not create now.
+Instead of copying the course PDFs or keeping one page for each of the nine uploads, we consolidated source-grounded knowledge by workflow into **four reusable skills**:
 
-Each knowledge page should be **concise and retrievable**, not a copy of full course files:
-1. Purpose / stage and keywords.
-2. Course-backed definitions, source filename, chapter and page.
-3. When and *when not* to use the technique.
-4. Hypotheses or decisions relevant to our dataset.
-5. Small examples, metrics and pitfalls.
-6. Clearly separate professor content from external research or our own engineering hypotheses.
-7. Cross-link to adjacent stages and open questions.
+1. [Data Mining foundations and scoping](.agents/skills/dm-foundations/SKILL.md) — course PDFs 01/02, with 03 conceptual links.
+2. [Data understanding and exploratory analysis](.agents/skills/dm-eda/SKILL.md) — PDFs 03/04.
+3. [Data quality and cleaning](.agents/skills/dm-quality/SKILL.md) — PDFs 05/06/07/08.
+4. [Feature transformation, redundancy and dimensions](.agents/skills/dm-features/SKILL.md) — PDFs 08/09.
 
-**Source priority / retrieval protocol:**
-1. Read this project.md and knowledge/00-index.md (once it exists).
-2. Open the most relevant **specific** knowledge stage file, not every document.
-3. If it answers the question, use it with original course references. If insufficient, inspect the **original** professor/source document.
-4. For missing facts or up-to-date research, use web / academic papers and record URLs plus access dates. External research expands the course; it does not silently replace it.
-5. Update the appropriate knowledge stage and decisions log only with verified, durable insights. Avoid dumping raw sources and redundant text.
+**Collision rule:** Related course concepts may share a skill; a source such as **PDF 08 handling redundancy** legitimately appears in two skills where it informs cleaning and feature selection. Each technique has one primary knowledge owner, with explicit cross-links. Do not duplicate an entire lesson into several files.
+
+**Priority / retrieval rule:** Read project.md → skill index → most relevant skill → linked skill only when the same question crosses a boundary → original course PDF for exact page/formula/figure → web for information missing from the course or needing current verification. Original professor PDFs remain authoritative. External interpretations must be labeled and may not silently replace lecture material.
+
+**Knowledge maintenance:** When a new lecture arrives, read it individually, cite PDF page and printed slide number when available, consolidate into an existing skill if conceptually overlapping, otherwise create a distinct skill; update skill index, source register, collision scores and research gaps. Avoid turning the repository into a dump of source PDFs or generic ML techniques.
+
+**Uncovered course topics (current upload):** detailed resampling/class balancing, predictive algorithms, predictive metrics/overfitting and complete dimensionality/selection algorithms remain pending later course resources. The academic PDF still requires predictive modeling in a later phase; **current phase intentionally has no training**.
+
+Potential future folders: `research/` for verified dataset evidence and `notebooks/` for the eventual Colab notebook. Create only after a concrete need, and never commit confidential clinical samples.
 
 ## 8. Immediate next interaction — WAITING FOR COURSE PAPERS
 
