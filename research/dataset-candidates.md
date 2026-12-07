@@ -1,6 +1,6 @@
 # Dataset Feasibility — DentalFlow-Aligned Data Mining Project
 
-**Status:** Stage 1 research screening / NOT a dataset decision  
+**Status:** Stage 1 research screening / NOT a dataset decision. **MTSamples audited; rejected as a direct document-family training source.**  
 **Checked:** 2026-12-08  
 **Source priority:** `project.md` → `.agents/skills/INDEX.md` → EDA/quality/features skills → professor PDFs → publisher dataset cards and primary sources.
 
@@ -30,6 +30,8 @@ These are **project-derived design candidates**, not preexisting labels in any d
 - **Licensing:** Kaggle reports CC0 for its distribution; upstream transcriptions originate on mtsamples.com. **Check upstream terms and redistribution permissions before copying text**. Never publish raw snippets unless permitted.
 - **Verdict:** **shortlist for academic demonstration only**; future DentalFlow integration requires representative, authorized training/validation samples.
 
+> **2026-12-08 audited outcome:** The complete CSV at Git blob `8e0707a57b9c3d368b28a6be08db76b32fea988e` has **4,999** rows and **40** label values, but **2,147 normalized transcription texts are cross-listed under multiple specialties, spanning 4,756 records**; **33** transcriptions and **1,149** keyword fields are missing. Thus the row-level label is not naturally mutually exclusive; a random row split would leak source text. **Reject as primary lab/radiology document-family classifier**, retain only as a quality/EDA case study or an explicitly redefined multilabel academic task. See [full read-only audit](mtsamples-audit.md). The earlier generic “shortlist” status is superseded by this finding.
+>
 ### B — MIMIC-IV-Ext MIMIC Note Extract v1.0 — strongest semantics but RESTRICTED
 
 - **Publisher:** https://www.physionet.org/content/mimic-iv-ext-note-extract/1.0/
@@ -86,7 +88,7 @@ High = closer to academic + DentalFlow goal; 'restricted'/'synthetic' are constr
 
 | Candidate | Medical lab-vs-radiology semantics | Accessible now | Natural labeled imbalance | Realistic deployment transfer | Provisional result |
 | --- | --- | --- | --- | --- | --- |
-| MTSamples | **Partial** (specialty != report type) | Likely (confirm upstream rights) | Yes; lab class only 8 in original | Low | **Academic fallback** |
+| MTSamples | **Partial** (specialty != report type) | Likely (confirm upstream rights) | Yes; lab class only 8 in original | Low | **EDA-only / proxy after task redefinition** |
 | MIMIC-IV-Ext Note Extract | **Partial-high** (result passages) | No; credentialing | TBD | Medium-low | **Access gate** |
 | MIMIC-IV-Note | Partial (radiology vs discharge) | No; credentialing | TBD | Low | Restricted comparator |
 | Meddies PII | **High label-name match**, synthetic | Yes under NC terms | TBD; verify slices | Low | Controlled comparison only |
@@ -94,7 +96,7 @@ High = closer to academic + DentalFlow goal; 'restricted'/'synthetic' are constr
 | Medical OCR Ground Truth | Unknown | **Unverified** | Unknown | Unknown | Investigate |
 | Authorized partner samples | High | Not established | Unknown | High if representative | Future validation |
 
-**No justified primary-dataset winner yet.** If an approved real corpus is unavailable, decide explicitly whether the academic experiment should use (a) available **medical-specialty** classification as a methodological proxy or (b) a carefully qualified **synthetic document-type** experiment. Don't relabel 8 Pathology reports as though they represented a broad lab-result class.
+**No justified primary-dataset winner yet.** The MTSamples raw-label audit makes it unsuitable as the direct lab/radiology document-type classifier, although valuable for demonstrating label leakage and redundancy. If an approved real corpus is unavailable, decide explicitly whether the academic experiment should use (a) available **medical-specialty** classification as a methodological proxy or (b) a carefully qualified **synthetic document-type** experiment. Don't relabel 8 Pathology reports as though they represented a broad lab-result class.
 
 ## 4. Academic EDA/data-quality gate (no data modification yet)
 
@@ -117,7 +119,7 @@ The professor course skills:
 **Current conclusion:** Suitable academic ML methodology is feasible with public medical-text data, but **an authentic, public, multilingual lab-vs-radiology email dataset has not been verified**. The right dataset may determine a *different but adjacent* classification target, which must be stated honestly.
 
 Next **research-only** steps:
-1. Audit the exact MTSamples dataset revision (rows/labels/duplicates/terms) with lightweight read-only EDA.
+1. **Completed:** read-only MTSamples CSV audit, including cross-label duplicates; full findings in [mtsamples-audit.md](mtsamples-audit.md).
 2. Independently verify the medical OCR corpus access/label counts; reject if claims cannot be substantiated.
 3. Check whether licensing and approval permit a sample of partner data; **do not assume access**.
 4. Reconcile target definition with real labels; discuss whether a proxy specialty classifier or synthetic report-family classifier would be acceptable for the academic task.
