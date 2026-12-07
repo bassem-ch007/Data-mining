@@ -145,19 +145,11 @@ Instead of copying the course PDFs or keeping one page for each of the nine uplo
 
 Potential future folders: `research/` for verified dataset evidence and `notebooks/` for the eventual Colab notebook. Create only after a concrete need, and never commit confidential clinical samples.
 
-## 8. Immediate next interaction — WAITING FOR COURSE PAPERS
+## 8. Current milestone — Stage 1 dataset feasibility (2026-12-08)
 
-When the user supplies the professor's course PDFs/TDs:
-1. Process **one document at a time**, identifying chapters, terminology, techniques and professor-specific constraints.
-2. Create/update its concise revision notes under the correct methodological stage with page references.
-3. Maintain the index and cross-link requirements to lessons; avoid large mixed notes.
-4. Identify methods that are mandatory, optional or unjustified for the future data.
-5. Revisit dataset feasibility and scope **after** course digestion.
-6. Only after agreeing on the dataset and experiment design, start the academic notebook / model training.
-
-### Current state
-- [Established] GitHub repository initially empty; this planning document is first persistent artifact.
-- [Read] Academic Project.pdf and DentalFlow functional specification.
-- [Provisional] Email/document classification is a candidate academic task, **not** a frozen dataset or label list.
-- [Blocked by design] Course-material review, dataset choice, EDA coding, model training, fine-tuning and app integration.
-- [Next input] Professor's course documents, supplied one by one.
+- **Completed:** Academic `Project.pdf` and DentalFlow business requirements understood; 9 uploaded lecture PDFs consolidated into 4 linked Agent Skills with a source/page-index and collision map in [the skills index](.agents/skills/INDEX.md). Course PDFs are source authority; they were not published to the repository.
+- **Research record:** [dataset-candidates.md](research/dataset-candidates.md) contains a sourced feasibility matrix. Primary current leads: publicly accessible MTSamples (medical specialties, **not** true lab-vs-radiology email labels), credentialed MIMIC-IV-Ext result blocks, and synthetic Meddies PII (not representative of real clinical documents). Others require further validation.
+- **Key finding:** No verified single *unrestricted authentic* dataset currently matches laboratory/radiology result **emails**, out-of-scope/follow-up messages, and three-language handling. Do not claim task transfer without validating the data.
+- **Unfrozen:** Prediction unit (email/document/result passage), exact class taxonomy, dataset, data split. No baseline experiment, balancing, model training, fine-tuning or deployment performed.
+- **Next decision gate:** Audit actual accessible sample schema/class counts/near-duplicates/licensing, verify whether public medical OCR dataset is genuinely downloadable, determine what valid academic proxy to use if real DentalFlow-like emails are unavailable, and then agree on dataset/labels prior to implementation.
+- **Future academic phase after approval:** read-only EDA → leakage-resistant split → justified cleaning/feature engineering/resampling on training folds → at least two algorithms, validation, overfitting study → final Colab notebook with explanations/figures.
