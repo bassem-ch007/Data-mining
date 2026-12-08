@@ -83,3 +83,21 @@ Counts below are **overlapping supports** (not a partition), because some emails
 - **Not yet verified:** original-to-mirror checksum/data equivalence, raw privacy/license terms, between-genre exact-duplicate conflicts, group/near-duplicate split integrity, per-class usable independent messages, adjudicated label policy, and genuine predictive performance.
 
 **Next review gate:** update this report with extended Colab output and decide if six-class/multilabel/merged-class classification is defensible. No model has been trained.
+
+## 5. Primary-dataset suitability decision (2026-12-08)
+
+**Decision: DO NOT FREEZE Enron as the project's primary dataset under the user's preferred medical-data structure.** Its successful Colab execution is sufficient evidence for an academically useful **non-medical email-genre fallback**, but **NOT** for medical laboratory/radiology emails or clinical reports.
+
+| User preferred criterion | Berkeley Enron finding | Verdict |
+| --- | --- | --- |
+| Source is lab/radiology reports or medical-results emails | Historic corporate correspondence (Enron) | **FAIL primary domain** |
+| One document OR email per record | One email per record; matched .txt/.cats pairs | PASS unit |
+| Text/subject/body, optional attachment/language metadata | Parsed body/subject; 66 missing subjects; clinical attachments/FR-AR-EN not established | PARTIAL |
+| Honest classification labels | Coarse email genres, not medical types; 207 multi-genre cases | PASS email-purpose task only; target policy unresolved |
+| Missingness, skew, duplicates, imbalance | 66 missing subjects, 111 extra exact duplicates, heavy length skew and class imbalance | PASS methodological issues |
+| Enough independent examples per class | Only 30 single-genre personal messages before duplicate-group resolution | **NOT YET DEMONSTRATED** |
+| Legal / ethical / privacy | Public historical corpus from third-party mirror; redistribution and direct-source checksum not verified | PENDING |
+
+The grading document `Project.pdf` explicitly permits a dataset of choice, so this is **not a claim Enron fails academic grading**. The domain mismatch is a separate user preference tied to DentalFlow. Keep Enron as a **methodological fallback** without further execution until a decision to relax domain requirements. The extra extended-audit cell exists in GitHub but has **not** been run in the saved Drive copy. No model has been trained.
+
+For active state, refer to [PROJECT_STATE.md](../PROJECT_STATE.md), not the early provisional recommendations above. Before choosing another source, audit its actual observation unit, verified label provenance, permitted access, per-class independent samples and cross-source leakage risk.
