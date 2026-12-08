@@ -11,7 +11,7 @@
 The academic requirement comes from the 3-page `Project.pdf` (FIGL-3, Hasna NJAH, 2026/2027), which explicitly allows **a dataset of our choice**. The secondary DentalFlow context comes from the separate functional specification: inbound **laboratory and radiology result emails and attachments**; patient matching, multilingual content, and human review are a future application, **not part of the academic grading**.
 
 User's **preferred dataset** (not imposed by professor):
-- **Source/domain:** authentic lab/radiology reports, or authentic emails containing medical results; no fake "lab/radiology" labels inferred from unrelated corpora.
+- **Source/domain:** authentic lab reports **or** authentic radiology reports **or** authentic emails containing medical results (one qualifying family is enough); no fake "lab/radiology" labels inferred from unrelated corpora. **A radiology-only corpus is acceptable** if it has genuine *other* categories to predict; we must not pretend it supports lab-vs-radiology classification.
 - **One unit per record:** either one medical document or one email, never a mixture of both as if equivalent.
 - **Predictors where genuinely available:** report/email text, email subject/body, optional attachment metadata, language, length and other non-leaking metadata.
 - **Truthful labels:** report/document family or email category; check source-level supervision, annotation agreement and class meaning.
