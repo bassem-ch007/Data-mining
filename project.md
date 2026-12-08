@@ -1,6 +1,6 @@
 # Data Mining — Dataset Selection and Academic Project
 
-> **Status (2026-12-08): NO DATASET FROZEN.** Email-purpose classification with UC Berkeley Enron is an **academic fallback**, not a match for the desired medical data. The first Enron Colab audit completed, but clinical-source suitability failed. For a reliable new-session handoff, **read [PROJECT_STATE.md](PROJECT_STATE.md) first**.
+> **Status (2026-12-08): ENRON DATASET CHOICE FROZEN FOR ACADEMIC OPTION B.** We classify authentic emails by **message purpose**, not sender type. **Five-class modeling cohort and leakage-safe split still require final P1.7 evidence**. Read [PROJECT_STATE.md](PROJECT_STATE.md) first.
 
 ## 1. Academic assignment: authority and grading
 
@@ -29,11 +29,11 @@ The user strongly prefers a dataset of real medical **laboratory reports**, **ra
 
 ## 3. Dataset selection verdict
 
-**Current selection: NOT FROZEN.** Phase 1 initial read-only Enron audit in the saved Drive Colab: **1,702** emails, **207** multi-genre cases, **111** exact-content duplicates beyond the first instance, **66** missing subjects. Single-substantive-genre count **1,456 before dedup**, with strong class skew (personal only **30**). Original source/ZIP mirror equivalence, annotation resolution and independent split not established. See [detailed observed audit](research/berkeley-enron-audit.md).
+**Current selection: ENRON CHOSEN FOR THE ACADEMIC PROJECT; exact five-class cohort/split PENDING.** Phase 1 initial read-only Enron audit in the saved Drive Colab: **1,702** emails, **207** multi-genre cases, **111** exact-content duplicates beyond the first instance, **66** missing subjects. Single-substantive-genre count **1,456 before dedup**, with strong class skew (personal only **30**). Original source/ZIP mirror equivalence, annotation resolution and independent split not established. See [detailed observed audit](research/berkeley-enron-audit.md).
 
 | Candidate | Ground truth and unit | Practical outcome |
 | --- | --- | --- |
-| UC Berkeley annotated Enron | 1 authentic **corporate email** per row, coarse genre | **Academic fallback only**; fails preferred medical source |
+| UC Berkeley annotated Enron | 1 authentic **corporate email** per row, coarse genre | **Selected academic task**; explicitly non-medical, does not validate DentalFlow |
 | MTSamples | medical transcription + specialty labels | Rejected for lab/radiology document typing (cross-label duplication) |
 | Synthetic medical collections | simulated reports or PII examples | Do not pass authentic source criterion by default |
 | MIMIC-IV notes / derived blocks | real medical notes / passages with credentialing | Radiology source exists, but access/label/unit mismatch needs investigation |
@@ -52,11 +52,11 @@ These are **proposed comparisons**, not findings; adapt to the final corpus.
 
 ## 5. Phase plan and reproducibility
 
-**Active Phase 1:** verify a medical-domain source, faithful labels, usable independent samples, privacy and non-confounded split. Freeze only when evidence supports it. Do not train a classifier or claim transfer now.
+**Active Phase 1:** Enron corpus is chosen. Validate five-class cohort (Business, Personal/Social, Logistics, Employment, Document editing), exact duplicate/annotation conflicts, source checksum and independent split feasibility. Run P1.7 in the existing Drive Colab; no training yet.
 
 **Future phases:** dataset theory/EDA → quality and safe split → features/selection → ≥2 predictive algorithms and balancing → evaluation/overfitting → complete graded Colab notebook. Detailed [phase roadmap](research/email-classification-roadmap.md) is **provisional** until the dataset/unit/label definition is frozen.
 
-**GitHub notebook:** [notebooks/email_classification.ipynb](notebooks/email_classification.ipynb), kept under one filename across Git commits, with no raw records published.  
+**GitHub notebook:** [notebooks/email_classification.ipynb](notebooks/email_classification.ipynb), updated and committed *each phase* with copy-paste-friendly numbered cells; the existing Drive Colab holds actual executions. Keep one filename, no raw records published.  
 **Working Colab Drive copy:** [saved Drive notebook](https://colab.research.google.com/drive/1jSpDoVnMwD_Yo5kqf6W0ZO8RSnd0W8Xj); GitHub and Drive are separate copies, and saved outputs are not a live kernel.  
 **Collaboration protocol:** [research/colab-workflow.md](research/colab-workflow.md). Prefer an incremental cell update over rerunning all previous analyses. Preserve results, notebook formatting and source credentials carefully.
 
@@ -64,5 +64,4 @@ These are **proposed comparisons**, not findings; adapt to the final corpus.
 
 - Primary task source: `Project.pdf`; future business source: `Cahier_des_charges_Module_Indexation_Emails_DentalFlow (1).docx`.
 - Course source router: [.agents/skills/INDEX.md](.agents/skills/INDEX.md), with original PDF page references; these PDFs are not in this public repo.
-- **Before dataset freeze:** keep prior candidate research and implementation plans, but label obsolete hypotheses historical; avoid copying their entire contents into new sessions.
-- **After dataset freeze:** remove/archive obsolete active-task noise, preserve evidence and the winner's reproducible record, and update the authoritative handoff and notebook without suffix filenames.
+- **Now that the academic corpus is selected:** keep past medical-first dataset debates in historical `research/` for provenance only; do not make them active again. The notebook is the only file routinely updated each phase; core project-state files change only on significant milestones. Avoid filename suffixes and needless repetition.
