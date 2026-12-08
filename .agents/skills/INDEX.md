@@ -2,7 +2,7 @@
 
 > Source digest v1 · 2026-12-08 · Source of truth remains the **original professor PDFs** and the academic `Project.pdf`. These are **original source-grounded skill notes**, not substitutes for the full lectures. For any formula, exact slide detail, or conflict, reopen the specified PDF page. Never confuse course material with our own engineering advice.
 >
-> **Project stage: academic planning / source intake. No dataset frozen, no training, no deployment.**
+> **Project stage (2026-12-08): academic Enron corpus + Option B email-purpose task selected. Five-class cohort and split pending P1.7; no training or deployment. Read [PROJECT_STATE.md](../../PROJECT_STATE.md) for the live state.**
 
 ## Skill router — open only what is needed
 
