@@ -15,15 +15,15 @@ This is the **Data Mining × DentalFlow** academic knowledge repository.
 - Assign each method a **primary owner skill**, cross-link when overlap is high, and update the overlap matrix.
 - Do not merge different prediction units (email vs attachment) or assume missing target labels.
 - Academic grading requirements are from `Project.pdf`, not from the business specification.
-- Current project context is **DentalFlow laboratory/radiology result emails**, not generic commercial invoices.
+- **Active academic task:** authentic email-purpose/coarse-genre classification (provisional Berkeley Enron corpus); DentalFlow lab/radiology triage is a **future adaptation**, not an annotation source or current model target. See [the phased roadmap](research/email-classification-roadmap.md).
 - Splits, transformations, selection and balancing must be leakage-resistant when implementation starts.
-- **Planning stage only**: no dataset frozen, training, model generation, fine-tuning, deployment or public patient data.
+- **Phase 0 planning complete; Phase 1 NEXT:** audit dataset provenance, `.txt`/`.cats` annotations, conflicts, class counts, duplicates, rights and split feasibility. Until Phase 1 gate passes: no dataset freeze, model fitting, fine-tuning, deployment or public raw email/patient data.
 - When the user provides another course PDF, update appropriate skills and index; never silently overwrite authoritative definitions.
 
 ## Repository path conventions
 - `project.md`: canonical plan and current status.
 - `.agents/skills/INDEX.md`: concept-to-skill navigation and overlap matrix.
 - `.agents/skills/<slug>/SKILL.md`: reusable domain skill with YAML frontmatter and page-cited methods.
-- `research/` (later): dataset verification and external-source register.
+- `research/`: active phase roadmap and historical dataset screening; create Berkeley audit files only after actual inspection.
 - `notebooks/` (later): academic Colab deliverables.
 - No copies of original professor PDFs or private DentalFlow records are committed to this public repository.
