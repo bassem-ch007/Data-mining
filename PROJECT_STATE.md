@@ -1,74 +1,68 @@
-# Project State — read first in every new session
+# PROJECT_STATE.md — canonical handoff for every session
 
-**As of:** 2026-12-08  
-**Decision:** **NO DATASET FREEZE**. UC Berkeley's Enron emails are a *methodology/academic fallback*, **not** the selected primary medical email/report dataset.  
-**Academic deliverable:** one complete, clear, reproducible and graded Google Colab notebook.  
-**Active task:** find and verify a single ethically usable dataset with medical laboratory/radiology reports **or emails conveying medical results**, while retaining a consistent observation unit.  
-**Phase:** selection gate (Phase 1); **no model training**.
+**Updated:** 2026-12-08  
+**Academic dataset choice: FROZEN — UC Berkeley annotated Enron email corpus (Option B: message-content/purpose classification).**  
+**Modeling cohort: NOT YET FROZEN** — five-class filtering, exact-text group checks and the final split need the last Colab result.  
+**Immediate action:** Run the new **P1.7** code cell from [the GitHub notebook](notebooks/email_classification.ipynb) in the existing Drive Colab session; optionally run **P1.8** to save a private checkpoint. **No earlier cells need rerunning while `df` and `source_info` are alive.**  
+**No model has been trained. No patient data has been used.**
 
-## What the user wants
+## 1. Sources, professor's requirements and task
 
-The academic requirement comes from the 3-page `Project.pdf` (FIGL-3, Hasna NJAH, 2026/2027), which explicitly allows **a dataset of our choice**. The secondary DentalFlow context comes from the separate functional specification: inbound **laboratory and radiology result emails and attachments**; patient matching, multilingual content, and human review are a future application, **not part of the academic grading**.
+- Primary academic source: `Project.pdf` (FIGL-3, 2026/2027): **a dataset of our choice**, 20-point grading: context 1; features/meaning 1; qualitative + quantitative EDA 3; data quality 3; feature selection 3; predictive task with ≥2 algorithms 1; transform/balance if needed 2; evaluation 1; overfitting 2; organized Colab 3.
+- Course knowledge: **[.agents/skills/INDEX.md](.agents/skills/INDEX.md)**; read relevant `dm-foundations`, `dm-eda`, `dm-quality`, `dm-features` skill *before each phase*. Skills summarize user-provided learning PDFs with source page mappings. Only reopen original PDFs when precise definitions/figures/formula checks are needed; do not misattribute external NLP tooling to lecture slides.
+- Secondary business motivation: DentalFlow's incoming laboratory/radiology-result emails. This academic Enron experiment **does not classify medical reports** and cannot validate a medical deployment.
+- Final academic deliverable: **one graded master Google Colab notebook**, `notebooks/email_classification.ipynb`.
 
-User's **preferred dataset** (not imposed by professor):
-- **Source/domain:** authentic lab reports **or** authentic radiology reports **or** authentic emails containing medical results (one qualifying family is enough); no fake "lab/radiology" labels inferred from unrelated corpora. **A radiology-only corpus is acceptable** if it has genuine *other* categories to predict; we must not pretend it supports lab-vs-radiology classification.
-- **One unit per record:** either one medical document or one email, never a mixture of both as if equivalent.
-- **Predictors where genuinely available:** report/email text, email subject/body, optional attachment metadata, language, length and other non-leaking metadata.
-- **Truthful labels:** report/document family or email category; check source-level supervision, annotation agreement and class meaning.
-- **Natural issues:** class imbalance, missing or empty fields, duplicate/near-duplicate records, numeric skew, noisy/redundant features.
-- **Viable quantity:** enough *independent*, group-safe examples per class for defensible evaluation.
-- **Privacy:** openly licensed/de-identified or explicitly authorized and usable under dataset access terms; never put raw private medical data in the public repo.
+**Research question:** How do justified text preparation, class imbalance, representation, selection and model complexity affect generalization of **authentic email-purpose classification**? Prediction unit = **one email**, not sender, attachment or other clinical document.
 
-## Decision evidence — saved Colab run
+## 2. Locked dataset choice vs still-open modeling details
 
-**Primary observation source:** User's connected Drive Colab file, ID `1jSpDoVnMwD_Yo5kqf6W0ZO8RSnd0W8Xj`, title **Copy of email_classification.ipynb**, modified **2026-12-08T01:04:51Z**. The actual saved notebook was read; **17 cells, 6 code cells, all six executed successfully**; GitHub has a newer **18-cell source notebook with a seventh *unexecuted* extension**. These are different copies and do **not** auto-sync.
+**Dataset and problem frozen:** Berkeley human-annotated Enron email subset; authentic workplace correspondence; Option B predicts **what an email is about**, never the identity/role of the sender. The preferred medical-domain condition is deliberately relaxed *for this academic experiment*, since the professor allows any suitable dataset. **Do not reopen medical-first selection unless user explicitly requests it.**
 
-Executed dataset: third-party Berkeley Enron ZIP mirror **5,597,727 bytes** with **1,702 .txt + 1,702 .cats**; exact publisher archive equivalence is not established. Observed **207 multi-genre IDs**, **111 extra exact normalized-content duplicates**, **66 missing subjects**, **51 emails tagged with an empty-message genre**, 0 missing .txt/.cats and 0 invalid annotation lines. Candidate single-substantive-genre rows before duplicate group handling: **1,456**, of which business **740** vs purely personal **30**. Word-count median **196**, mean **997.3**, max **35,263**. Detailed observed audit is [berkeley-enron-audit.md](research/berkeley-enron-audit.md).
+**Original coarse genres:** 1.1 company business, 1.2 purely personal, 1.3 personal in professional context, 1.4 logistics, 1.5 employment, 1.6 document editing, 1.7 empty due to missing attachment, 1.8 empty message.
 
-**Fit verdict:** Enron has authentic **non-medical** email genres, not medical result emails or clinical report categories. It satisfies several *methodological* criteria and could earn an academic mark (the professor allows any dataset) but **FAILS the user's preferred clinical-source condition**. Therefore **NOT FROZEN AS PRIMARY**. Extended audit cell for Enron exists but should not consume execution effort unless the user decides to relax clinical-source preference or reactivates it as fallback. Nothing trained/deployed.
+**Proposed five-class mapping, awaiting P1.7 output:**
+1. Business (1.1)
+2. Personal / Social (merge 1.2 + 1.3)
+3. Logistics (1.4)
+4. Employment (1.5)
+5. Document editing (1.6)
 
-## Research experiments to preserve
+Exclude ambiguity/empty-message cases under an explicit policy, and exact normalized-text duplicate groups with contradictory original genre sets. Keep one record per exact normalized email; investigate near-duplicate/thread and sender leakage before freezing split. **Don't claim P1.7 class counts before it executes.**
 
-1. Raw text vs cleaned text — identify whether justified signature/forward removal helps.
-2. Count vectors vs TF-IDF — compare text representations.
-3. All features vs selected features — assess selection accuracy/dimensionality.
-4. Original class balance vs **training-fold-only** balancing — assess minority recall.
-5. Simple vs regularized models — assess generalization, train/validation gap.
+**Data provenance:** User's Colab downloaded a **third-party ZIP mirror**, not the original publisher archive; the archive was 5,597,727 bytes. Original publisher: https://bebop.berkeley.edu/enron_email.html . Verify original-to-mirror equivalence and archive full SHA-256 when available, and respect real-email privacy/source terms. Do not publish raw correspondence.
 
-These are **hypotheses, not experimental findings**. Only run comparisons that make sense for the final dataset. Fit learned transforms, vocabulary, selectors, resampling and tuning **within training folds**; never let duplicate patients, documents or threads cross evaluation splits.
+## 3. Verified observations from the saved Colab run
 
-## Current dataset search (no invented matches)
+- Saved executed **Google Drive** notebook: https://colab.research.google.com/drive/1jSpDoVnMwD_Yo5kqf6W0ZO8RSnd0W8Xj , Drive ID `1jSpDoVnMwD_Yo5kqf6W0ZO8RSnd0W8Xj`; this is not automatically synchronized with GitHub.
+- Original inventory: **1,702 emails with 1,702 paired .cats files**, **207 multi-genre IDs**, **111 extra exact normalized-content duplicates**, **66 missing subjects**, **51 assigned an empty genre**. No missing text/annotation pairs in the executed audit.
+- A subsequent executed label diagnostic identified **32 exact text groups with conflicting annotations**, **1,344 distinct-text observations under six-class unique-label filtering**, and **965 under stricter vote counting**. Some vote counts exceed 2; do not interpret every frequency as straightforward two-rater consensus.
+- 1,456 initial single-substantive-genre rows before deduplication: Business 740, Purely personal 30, Professional personal 80, Logistics 411, Employment 62, Document editing 133.
+- Word count highly skewed: median 196, mean 997.3, maximum 35,263.
+- The **GitHub source notebook is newer** and contains unexecuted P1.7 and optional P1.8 cells; never interpret their *code* as results. Historical supporting notes: [research/berkeley-enron-audit.md](research/berkeley-enron-audit.md).
 
-- **Berkeley Enron:** authentic labeled emails; suitable academic fallback only. Clinical domain **does not match**.
-- **MTSamples:** audited: substantial cross-specialty repeated transcriptions; specialty not a reliable lab-vs-radiology report label. Rejected as primary, documented in [mtsamples-audit.md](research/mtsamples-audit.md).
-- **Meddies PII:** candidate synthetic medical documents, not authentic incoming emails; class/template frequencies still unverified. Cannot silently satisfy authentic-data preference.
-- **MIMIC-IV-Note:** genuine de-identified radiology reports, but **credentialed/DUA-controlled**; its tables do not directly provide two report families lab-vs-radiology. Original source: https://physionet.org/content/mimic-iv-note/2.2/
-- **MIMIC-IV-Ext Note Extract:** labeled clinical **passages/blocks**, not independent source reports/emails; controlled access. Source: https://physionet.org/content/mimic-iv-ext-note-extract/1.0/
-- **No source has yet been verified** to supply a legally usable, non-confounded, sufficiently sized set of authentic lab report and radiology report examples under one consistent observation unit.
+## 4. Implementation phases — one complete phase at a time
 
-Prior medical lead inventory: [dataset-candidates.md](research/dataset-candidates.md) (historical, do not assume claims verified). **Do not construct an artificial "lab versus radiology versus other" dataset by mixing unrelated sources and then interpret domain differences as document-type learning.**
+- **Phase 1 CURRENT:** data provenance/annotations, label policies, class size and duplicate-group checks; **P1.7 five-class cohort**, optional **P1.8 private Drive cache**. Need independent-class viability and leakage-safe splitting plan before modeling.
+- **Phase 2 NEXT:** theory + data/feature description, qualitative/quantitative EDA: class frequencies, mean/median/mode, quartiles/IQR/variance/std, distribution/skew, missingness and interesting text patterns, with explanation for every figure (skills: foundations + EDA).
+- **Phase 3:** missingness/outlier/duplicate and noise treatments with evidence; define leakage-resistant split (skills: quality + EDA).
+- **Phase 4:** meaningful transformations + feature selection. Count/TF-IDF and text-specific selectors are external NLP techniques; professor's skill covers feature concepts, redundancy and categorical/numeric transformations (skills: features + quality).
+- **Phase 5:** ≥2 classical predictive algorithms and, only if justified, training-fold-only balancing (scikit-learn; candidate Naive Bayes / Logistic Regression / Linear SVM).
+- **Phase 6:** macro/per-class F1, confusion matrices, validation-vs-training/overfitting checks, one final holdout evaluation.
+- **Phase 7:** polish the complete Colab notebook with theory, interpretation, limits, references and reproducibility. Keep filenames identical.
 
-## Immediate continuation and gate
+**Planned experiments:** raw vs cleaned; Count vs TF-IDF; all vs selected features; no-balance vs justified balanced training; simple vs regularized configurations. All claims await measured evidence. Preprocessing learned parameters, selection and resampling must be fitted **inside training folds**, not test.
 
-**Next action:** re-screen medical-first candidates for source-unit-label-access match, independently verify primary publisher's counts, label provenance and license/access, and where feasible do a **read-only class/dedup audit**. Compare candidates transparently against the user's requirements. If no medical dataset passes, preserve the choice between: (A) relaxed/authentic general-email academic fallback, or (B) controlled-access real medical data with appropriate credentialing; don't claim a dataset frozen without explicit evidence and user agreement on relaxing a key criterion.
+## 5. Working agreement (important for every future agent)
 
-**Dataset FREEZE requires:** exact immutable download/version/checksum + legitimate rights; consistent observation unit; grounded label map; enough independent per-class groups; documented duplicate and imbalance policy; split plan; stated clinical-domain coverage and gaps. Record **GO / CONDITIONAL / NO-GO** and update this state and [project.md](project.md).
+**GitHub notebook is the only artifact updated on *every implementation phase*.** The user **authorizes updating** `notebooks/email_classification.ipynb` and commits after completing a phase; do not demand permission again for routine notebook edits. Update `PROJECT_STATE.md` / `project.md` / `AGENTS.md` only at meaningful **milestones**, dataset/task decisions or when user asks — do **not** rewrite all research documents after every Colab result.
 
-**After freeze (only then):** keep the winning dataset audit, active notebook, project state, academic rubric, course skills, and implementation roadmap. Move/archive obsolete candidate research and historical debates so new sessions don't re-litigate them; preserve provenance without clutter. Adjust notebook title/label schema and only then implement full EDA, quality, features, two ML algorithms, balancing if needed, evaluation, overfitting and final Colab.
+**Colab is the execution surface:** user keeps working in the saved Drive notebook above. For small updates, GitHub cells are labeled **P#.#** and each handoff says exactly **INSERT / REPLACE / REMOVE**, dependencies, cells to run. User copies just those cells from GitHub into Drive, executes only changed cells and saves. ChatGPT reads saved Drive outputs through connected Google Drive, validates results, then edits the source notebook for the next full phase. Large phase additions may use a merged version but don't destroy saved results.
 
-## How sessions and execution work
+**Efficiency:** CPU runtime; do not rerun downloads, extraction, parser, full audit or model training unnecessarily. Keep `df` in active Colab RAM; P1.8 can save JSONL cohort/metadata privately to Google Drive (raw archive optional and OFF by default). Run only dependent cells after an edit. Outputs stay in Drive; public GitHub notebook stays clean. No automatic live-kernel access. No checkboxes.
 
-- **Canonical GitHub source:** [notebooks/email_classification.ipynb](notebooks/email_classification.ipynb). Filename stays unchanged and Git commit history versions changes. The source notebook has code + interpretations and generally cleared outputs.
-- **Interactive saved Drive notebook:** `https://colab.research.google.com/drive/1jSpDoVnMwD_Yo5kqf6W0ZO8RSnd0W8Xj` — saved **executed evidence** from before the latest Git commit. Saved outputs persist, but a Python runtime can reset and `/content` data is ephemeral.
-- **No live Colab-kernel remote control:** use Drive to inspect *saved* copies only. Changes to GitHub do not automatically modify the working Drive Colab, and new saved Colab outputs do not automatically commit to GitHub.
-- Small changes: send **exact new/replaced cell IDs** to paste into the same Drive Colab, execute only those and dependencies; large changes: hand over a merged notebook. Later add private Drive dataset/cache checkpoint so runtime resets do not force network download and preprocessing repeats.
-- **Do not automatically rerun earlier cells** if their objects are still alive. Don't report new results from source code only.
-- Maintain academic notebook as a coherent narrative with prose, figures, tables, justifications and reproducibility. No checkboxes.
+## 6. Historical research: do not carry as active noise
 
-## Read order for future agents
+Previous medical-first dataset alternatives, MTSamples rejection, and broader DentalFlow-oriented investigations remain *historical* in `research/` for provenance. Dataset choice is made for the academic experiment; **do not reopen that comparison without user instruction**. Keep repo navigation simple: read this file → [AGENTS.md](AGENTS.md) → one relevant skill → current source notebook → only necessary earlier audit/roadmap. Long historical alternatives are not default context.
 
-1. THIS `PROJECT_STATE.md`, then [project.md](project.md) (academic rubric/scope).
-2. [AGENTS.md](AGENTS.md) and [.agents/skills/INDEX.md](.agents/skills/INDEX.md) to choose course-specific knowledge.
-3. Active candidate audit and [implementation roadmap](research/email-classification-roadmap.md) **only if relevant**.
-4. Original professor PDFs / DentalFlow cahier des charges when exact methods or domain constraints matter; never pretend they were committed publicly.
-5. Inspect **current** GitHub `main` and, for runtime results, the **current saved Drive copy** before suggesting the next action. Use source-specific citations and don't conflate runtime with Git revisions.
+**Next user-facing instruction:** GitHub has new **P1.7 cohort** and **P1.8 cache**. Ask user to run **P1.7 only**, then save Drive notebook; consider P1.8 only if user wants private caching. Inspect results without rerunning old cells; then proceed to the full Phase 2 package.
