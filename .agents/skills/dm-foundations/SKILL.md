@@ -8,10 +8,10 @@ description: Use when interpreting the Data Mining assignment, defining a resear
 **Purpose:** Translate the academic assignment and the DentalFlow case into a defensible Data Mining question before selecting methods. This is a study/reference skill, **not** an instruction to train models.
 
 ## Authoritative course sources
-- `01 Course overview.pdf` — 5 PDF pages. Course outline on **PDF p.2**, objectives on **p.3**: intro, EDA, dimension reduction, descriptive, predictive, visualization.
-- `02 Introductory chapter.pdf` — 38 PDF pages. KDD **PDF pp.9–16 (slides 14–21)**; data structures **pp.18–21 (slides 23–26)**; descriptive/predictive tasks **pp.22–25 (slides 27–30)**; KDD vs ML **pp.26–27 (slides 31–32)**; CRISP-DM **pp.28–34 (slides 33–39)**.
-- Supporting course: `3 Exploratory data analysis.pdf` **PDF pp.3–5 (slides 46–48)** clarifies datasets, attributes, labels. Do not duplicate full EDA content here.
-- Separate authorities: `Project.pdf` (academic rubric) and `Cahier_des_charges_Module_Indexation_Emails_DentalFlow (1).docx` (business case); consult their actual source text for precise requirements.
+- [`01 Course overview(1).pdf`](../../../course/01%20Course%20overview(1).pdf) — 5 PDF pages. Course outline on **PDF p.2**, objectives on **p.3**: intro, EDA, dimension reduction, descriptive, predictive, visualization.
+- [`02 Introductory chapter(1).pdf`](../../../course/02%20Introductory%20chapter(1).pdf) — 38 PDF pages. KDD **PDF pp.9–16 (slides 14–21)**; data structures **pp.18–21 (slides 23–26)**; descriptive/predictive tasks **pp.22–25 (slides 27–30)**; KDD vs ML **pp.26–27 (slides 31–32)**; CRISP-DM **pp.28–34 (slides 33–39)**.
+- Supporting course: [`3 Exploratory data analysis(1).pdf`](../../../course/3%20Exploratory%20data%20analysis(1).pdf) **PDF pp.3–5 (slides 46–48)** clarifies datasets, attributes, labels. Do not duplicate full EDA content here.
+- Separate authorities: [`Project.pdf`](../../../course/Project.pdf) (academic rubric) and `Cahier_des_charges_Module_Indexation_Emails_DentalFlow (1).docx` (business case); consult their actual source text for precise requirements.
 
 ## Core concepts from the lectures
 - Data Mining seeks valid, novel, useful, understandable patterns; **KDD is an iterative process**, not synonymous with training a classifier.
