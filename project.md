@@ -1,6 +1,6 @@
 # Project requirements — fixed contract
 
-> **Source authority:** `Project.pdf`, Hasna NJAH, Data Mining, FIGL-3, academic year **2026/2027** (three pages). The **professor's requirements and point allocations below must not be silently changed**. This file is a stable specification, not a status report.
+> **Source authority:** [`course/Project.pdf`](course/Project.pdf), Hasna NJAH, Data Mining, FIGL-3, academic year **2026/2027** (three pages). The **professor's requirements and point allocations below must not be silently changed**. This file is a stable specification, not a status report.
 
 ## 1. Professor's assignment (20 points)
 
