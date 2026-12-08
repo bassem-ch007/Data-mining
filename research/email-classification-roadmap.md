@@ -1,6 +1,6 @@
 # Implementation Roadmap — Authentic Email-Purpose Data Mining
 
-> **DATASET GATE UPDATE — 2026-12-08:** **NO DATASET FROZEN.** The initial Berkeley Enron Colab run succeeded (1,702 emails), but its corporate-email source **fails the user's preferred lab/radiology/medical-result source criterion**. Treat this email-purpose roadmap as a **methodology reference and academic fallback**, not an active commitment to train Enron. The next action is medical-first source verification, followed by a unit/label/access/independent-class-count gate. The experiment designs and grading stages below are **retained and must be adapted to the winning dataset**. See [current project state](../PROJECT_STATE.md).
+> **CURRENT ACADEMIC DATASET DECISION (2026-12-08):** User has **selected authentic Berkeley Enron emails for Option B email-purpose classification**; the non-medical domain is an acknowledged limitation, not a reason to restart selection. Five-class cohort (P1.7) and leakage-safe split are still pending. Keep all planned methods below, update **only the master GitHub notebook per implementation phase**; see [PROJECT_STATE.md](../PROJECT_STATE.md) for the live status.
 
 **Date:** 2026-12-08  
 **Status:** Phase 0 complete; Phase 1 initial audit **executed in Colab** using a third-party ZIP mirror (1,702 emails). Initial results recorded in [berkeley-enron-audit.md](berkeley-enron-audit.md); **extended audit and dataset-freeze gate remain pending**.  
