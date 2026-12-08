@@ -1,5 +1,7 @@
 # UC Berkeley Enron — Phase 1 observed audit (executed Colab evidence)
 
+> **Historical decision override — 2026-12-08:** User has **selected the Enron corpus for the academic Option B email-purpose classifier** despite its non-medical domain. Earlier *do not freeze primary medical dataset* conclusions below are retained as audit history, **not the current academic dataset decision**. Five-class candidate cohort / split still pending P1.7 execution. See [PROJECT_STATE.md](../PROJECT_STATE.md).
+
 **Status:** REAL-DATA AUDIT **PARTIALLY COMPLETED**; original provenance, label resolution and group-safe split **NOT APPROVED**.  
 **Evidence snapshot:** 2026-12-08, Colab Drive copy titled `Copy of email_classification.ipynb` (user-provided), executed cells `setup` through `report`, with outputs saved. The GitHub source notebook keeps output cells clear for safe versioning.  
 **Prediction unit:** authentic email message. **Task under consideration:** coarse-genre/message-purpose prediction, NOT lab/radiology reporting.  
