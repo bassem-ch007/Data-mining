@@ -1,67 +1,44 @@
-# Data Mining — Dataset Selection and Academic Project
+# Project requirements — fixed contract
 
-> **Status (2026-12-08): ENRON DATASET CHOICE FROZEN FOR ACADEMIC OPTION B.** We classify authentic emails by **message purpose**, not sender type. **Five-class modeling cohort and leakage-safe split still require final P1.7 evidence**. Read [PROJECT_STATE.md](PROJECT_STATE.md) first.
+> **Source authority:** `Project.pdf`, Hasna NJAH, Data Mining, FIGL-3, academic year **2026/2027** (three pages). The **professor's requirements and point allocations below must not be silently changed**. This file is a stable specification, not a status report.
 
-## 1. Academic assignment: authority and grading
+## 1. Professor's assignment (20 points)
 
-The FIGL-3 `Project.pdf` (Hasna NJAH, 2026/2027) says **collect a dataset of your choice** and justify your data-mining methods. It does **not** require healthcare data. Total: **20 points**.
+The professor asks us to collect **a dataset of our choice** and apply an appropriate theoretical and practical data-mining methodology, culminating in a **Google Colab notebook** containing supported answers, figures, tables, analyses and justifications.
 
-| Work | Points |
+| Required work, faithfully paraphrased from `Project.pdf` | Points |
 | --- | ---: |
-| Brief theoretical context | 1 |
-| Dataset/features description and meaning | 1 |
-| Quantitative + qualitative EDA | 3 |
-| Missing/outlier/duplicate/other quality issues and justified handling | 3 |
-| Necessary feature-selection methods, application and justification | 3 |
-| Define important predictive task(s), name ≥2 algorithms per task | 1 |
-| Input transformation and balancing if needed | 2 |
-| Evaluate predictive performance | 1 |
-| Diagnose/mitigate overfitting | 2 |
-| Clear, organized **Google Colab** notebook with explanations, charts, tables | 3 |
+| Brief theoretical study enabling correct understanding of the project context | 1 |
+| Dataset description and explanation of the features' meaning | 1 |
+| Quantitative **and** qualitative data understanding (exploratory data analysis, as seen in chapter 2) | 3 |
+| Diagnose and handle dataset quality problems (e.g., missing values, outliers, duplicates), explaining and justifying methods | 3 |
+| Determine and apply necessary **feature-selection** procedures/algorithms, with justification | 3 |
+| Define relevant predictive task(s) and **name at least two algorithms for each** | 1 |
+| Apply necessary feature transformation and **balancing if needed** to prepare predictive inputs | 2 |
+| Evaluate predictive algorithms with appropriate metrics | 1 |
+| Detect overfitting and take measures to handle it | 2 |
+| Organize the Colab notebook and present answers supported by figures, tables, justifications and analysis | 3 |
+| **Total** | **20** |
 
-Target is an **academically defensible experiment**, not a deployed application. Distinguish what the professor teaches from external techniques (e.g. CountVectorizer/TF-IDF).
+The assignment discusses **feature transformation**, **selection**, and **extraction** as distinct strategies. It does not require a deployed system or medical data. Any additional EDA/quality steps should be motivated by evidence, rather than added mechanically.
 
-## 2. Preferred dataset and relationship to DentalFlow
+## 2. Fixed academic scope chosen for this project
 
-The user strongly prefers a dataset of real medical **laboratory reports**, **radiology reports**, **or emails containing medical results** to retain a future connection to DentalFlow. **A source covering just one of these families can qualify**, provided the target categories are real, meaningful and sufficiently populated; it need not support lab-vs-radiology unless both families actually exist. Use exactly **one observation type per row**: a report/document OR an email, not an unlabeled mixture. Predict meaningful document/email **category**, and measure existing text/subject, optional attachment metadata/language/length when actually provided. Seek natural data-quality challenges, enough independent examples per class, and lawful public/de-identified/authorized data.
+- **Dataset:** UC Berkeley annotated **Enron workplace email** subset, authentic historical corporate correspondence; this dataset source is selected for the academic project.
+- **Problem (Option B):** classify an email's **content/purpose (coarse genre)**. **Do not** classify senders or invent lab/radiology labels.
+- **Observation unit:** one distinct email; attachments are not a second mixed unit of analysis.
+- **Target plan:** five-purpose taxonomy, provisional until exact cohort audit: Business (1.1), Personal/Social (merge 1.2 and 1.3), Logistics (1.4), Employment (1.5), Document editing (1.6). Exclude/justify ambiguous and empty categories.
+- **Research question:** How do justified text cleaning, feature representation/selection, class-balance measures and model complexity influence generalization to unseen emails?
+- **Limit:** experiments concern historical corporate emails. No claim of medical-report accuracy or direct transfer to DentalFlow.
 
-**DentalFlow** is a future application with inbound **lab/radiology results**, patient-record matching, attachments, FR/AR/EN and human review. The academic notebook does **not** have to implement this system. Medical report passages, real emails, and email attachments are different observation units; do not conflate them.
+The **corpus/task choice is frozen**. The exact usable five-class rows and group-safe evaluation split are **not yet frozen**; see [CURRENT_STEP.md](CURRENT_STEP.md). Academic work must still test and report provenance, label quality, missingness, duplicates, class independence and leakage.
 
-## 3. Dataset selection verdict
+## 3. Academic method and presentation constraints
 
-**Current selection: ENRON CHOSEN FOR THE ACADEMIC PROJECT; exact five-class cohort/split PENDING.** Phase 1 initial read-only Enron audit in the saved Drive Colab: **1,702** emails, **207** multi-genre cases, **111** exact-content duplicates beyond the first instance, **66** missing subjects. Single-substantive-genre count **1,456 before dedup**, with strong class skew (personal only **30**). Original source/ZIP mirror equivalence, annotation resolution and independent split not established. See [detailed observed audit](research/berkeley-enron-audit.md).
+- Use the actual course sources through [.agents/skills/INDEX.md](.agents/skills/INDEX.md); name outside methods (e.g., TF-IDF, text-specific classifiers) as external techniques rather than invent lecture attribution.
+- State each method's purpose, assumptions, evidence, alternatives, results and limitations. Distinguish **observed results** from provisional hypotheses or intended experiments.
+- Use data-safe evaluation: split at appropriate duplicate/thread groups where possible; learn vocabulary, transformation, feature selection, balancing and tuning **only from training data**. Keep final holdout untouched until the selected model is fixed.
+- Real correspondence needs privacy-aware handling. Avoid committing raw email content, addresses, archives or sensitive excerpts to public GitHub.
+- The notebook must be a coherent stand-alone academic report with professional headings, narratives, code, figures, tables and interpretations—**no collaborator messages, internal TODO chatter, workflow or Git/Drive handoff instructions inside the professor-facing artifact**.
 
-| Candidate | Ground truth and unit | Practical outcome |
-| --- | --- | --- |
-| UC Berkeley annotated Enron | 1 authentic **corporate email** per row, coarse genre | **Selected academic task**; explicitly non-medical, does not validate DentalFlow |
-| MTSamples | medical transcription + specialty labels | Rejected for lab/radiology document typing (cross-label duplication) |
-| Synthetic medical collections | simulated reports or PII examples | Do not pass authentic source criterion by default |
-| MIMIC-IV notes / derived blocks | real medical notes / passages with credentialing | Radiology source exists, but access/label/unit mismatch needs investigation |
-
-Read [PROJECT_STATE.md](PROJECT_STATE.md) for exact source provenance, other candidates and next gate. Preserve earlier [medical dataset screening](research/dataset-candidates.md) as **historical evidence**, not current selection guidance.
-
-## 4. Research questions to keep after data freeze
-
-- Raw versus justified cleaned text: are signatures, replies, boilerplate or OCR noise helpful/harmful?
-- Count features versus TF-IDF for relevant text.
-- All versus selected features; explain accuracy/dimensionality tradeoff.
-- With versus without justified training-only imbalance mitigation; evaluate minority classes.
-- Simple versus regularized models; training/validation generalization gap.
-
-These are **proposed comparisons**, not findings; adapt to the final corpus.
-
-## 5. Phase plan and reproducibility
-
-**Active Phase 1:** Enron corpus is chosen. Validate five-class cohort (Business, Personal/Social, Logistics, Employment, Document editing), exact duplicate/annotation conflicts, source checksum and independent split feasibility. Run P1.7 in the existing Drive Colab; no training yet.
-
-**Future phases:** dataset theory/EDA → quality and safe split → features/selection → ≥2 predictive algorithms and balancing → evaluation/overfitting → complete graded Colab notebook. Detailed [phase roadmap](research/email-classification-roadmap.md) is **provisional** until the dataset/unit/label definition is frozen.
-
-**GitHub notebook:** [notebooks/email_classification.ipynb](notebooks/email_classification.ipynb), updated and committed *each phase* with copy-paste-friendly numbered cells; the existing Drive Colab holds actual executions. Keep one filename, no raw records published.  
-**Working Colab Drive copy:** [saved Drive notebook](https://colab.research.google.com/drive/1jSpDoVnMwD_Yo5kqf6W0ZO8RSnd0W8Xj); GitHub and Drive are separate copies, and saved outputs are not a live kernel.  
-**Collaboration protocol:** [research/colab-workflow.md](research/colab-workflow.md). Prefer an incremental cell update over rerunning all previous analyses. Preserve results, notebook formatting and source credentials carefully.
-
-## 6. Source hierarchy and cleanup policy
-
-- Primary task source: `Project.pdf`; future business source: `Cahier_des_charges_Module_Indexation_Emails_DentalFlow (1).docx`.
-- Course source router: [.agents/skills/INDEX.md](.agents/skills/INDEX.md), with original PDF page references; these PDFs are not in this public repo.
-- **Now that the academic corpus is selected:** keep past medical-first dataset debates in historical `research/` for provenance only; do not make them active again. The notebook is the only file routinely updated each phase; core project-state files change only on significant milestones. Avoid filename suffixes and needless repetition.
+See [PLAN.md](PLAN.md) for implementation stages; it is a plan, not a substitute for these fixed requirements.
