@@ -1,6 +1,6 @@
 # Dataset Feasibility — DentalFlow-Aligned Data Mining Project
 
-**Status:** Stage 1 research screening / NOT a dataset decision. **MTSamples audited; rejected as a direct document-family training source.**  
+> **ACTIVE PROJECT PIVOT — 2026-12-08:** This document preserves our **historical medical document dataset search**, not the current primary academic dataset decision. The academic project now studies **authentic email-purpose/coarse-genre classification**; **UC Berkeley's annotated Enron subset is the primary provisional candidate**. This does NOT claim transfer to real laboratory/radiology email classification. For current phases and acceptance gates see [email-classification-roadmap.md](email-classification-roadmap.md) and [project.md](../project.md). The previous clinical corpus findings, including the MTSamples rejection, remain valuable historical evidence. **Next gate:** audit the Berkeley original `.txt`/`.cats` archive, label overlap, per-class independent counts, duplicates, bias, privacy, and split feasibility before freezing a dataset.\n\n**Status:** Stage 1 research screening / NOT a dataset decision. **MTSamples audited; rejected as a direct document-family training source.**  
 **Checked:** 2026-12-08  
 **Source priority:** `project.md` → `.agents/skills/INDEX.md` → EDA/quality/features skills → professor PDFs → publisher dataset cards and primary sources.
 
@@ -118,16 +118,13 @@ The professor course skills:
 - [Data quality](../.agents/skills/dm-quality/SKILL.md)
 - [Feature engineering](../.agents/skills/dm-features/SKILL.md)
 
-## 5. Project decisions and next gate
+## 5. Current decision status after academic pivot (2026-12-08)
 
-**Current conclusion:** Suitable academic ML methodology is feasible with public medical-text data, but **an authentic, public, multilingual lab-vs-radiology email dataset has not been verified**. The right dataset may determine a *different but adjacent* classification target, which must be stated honestly.
+The medically oriented dataset screen above remains **historical** and is not the current academic training source. MTSamples remains rejected as the primary lab/radiology document-type classifier. Synthetic Meddies and restricted MIMIC cannot establish authentic incoming-email genre classification.
 
-Next **research-only** steps:
-1. **Completed:** read-only MTSamples CSV audit, including cross-label duplicates; full findings in [mtsamples-audit.md](mtsamples-audit.md).
-2. Independently verify the medical OCR corpus access/label counts; reject if claims cannot be substantiated.
-3. Check whether licensing and approval permit a sample of partner data; **do not assume access**.
-4. Reconcile target definition with real labels; discuss whether a proxy specialty classifier or synthetic report-family classifier would be acceptable for the academic task.
-5. After user approves unit/labels/dataset, freeze splitting/testing protocol; **training and Colab modeling are later**.
+**Academic direction chosen:** authentic message-purpose classification, independent of deployment target. **Primary provisional dataset:** UC Berkeley annotated Enron email subset. No data freeze, label-resolution policy, training or evaluation yet.
+
+**Immediate next action:** Phase 1 in [the active roadmap](email-classification-roadmap.md): obtain and audit original Berkeley `.txt`/`.cats`, verify per-class usable counts and annotation conflicts, assess duplicate/thread leakage and source terms, then record GO / REVISE / FALLBACK. If unsuitable, choose a genuinely labeled authentic-email alternative rather than fabricate lab/radiology categories.
 
 ## 6. Citation/source note
 
