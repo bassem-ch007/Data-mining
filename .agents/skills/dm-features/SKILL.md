@@ -8,13 +8,13 @@ description: Use when converting heterogeneous features into model-ready represe
 **Purpose:** Choose and justify a feature representation that preserves useful information and supports a later predictive model; don't transform data simply to apply a technique.
 
 ## Sources and boundaries
-- `9 features encoding and dimension reduction.pdf` (22 PDF pages; course slides 162–183):
+- [`9 features encoding and dimension reduction(1).pdf`](../../../course/9%20features%20encoding%20and%20dimension%20reduction(1).pdf) (22 PDF pages; course slides 162–183):
   - descriptive context and transformation/selection/extraction map **pp.2–5 (163–166)**
   - nominal/dummy/special-category/statistic/ordinal encoding **pp.6–15 (167–176)**
   - scaling and distribution transformation **pp.16–19 (177–180)**
   - dimensionality and challenges **pp.20–22 (181–183)**.
-- `8 handling redundancy.pdf` (11 pages): duplicated examples **pp.2–3**, feature-level semantic redundancy **p.4**, chi-square association **pp.5–10**, Pearson correlation **p.11**.
-- Supporting dataset taxonomy: `3 Exploratory data analysis.pdf` **pp.9–12** and `4 data understanding.pdf` **pp.1–2, 16–43**.
+- [`8 handling redundancy(1).pdf`](../../../course/8%20handling%20redundancy(1).pdf) (11 pages): duplicated examples **pp.2–3**, feature-level semantic redundancy **p.4**, chi-square association **pp.5–10**, Pearson correlation **p.11**.
+- Supporting dataset taxonomy: [`3 Exploratory data analysis(1).pdf`](../../../course/3%20Exploratory%20data%20analysis(1).pdf) **pp.9–12** and [`4 data understanding(1).pdf`](../../../course/4%20data%20understanding(1).pdf) **pp.1–2, 16–43**.
 - **Content limitation:** Despite filename/title, the provided `9` PDF ends at dimensionality *challenges*; it does **not** teach full PCA, LDA, wrapper/embedded selector algorithms, or detailed selection procedures. Do not misattribute these to it.
 
 ## Course-grounded concepts
