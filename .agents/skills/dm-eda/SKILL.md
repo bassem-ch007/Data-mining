@@ -8,9 +8,9 @@ description: Use to understand a selected dataset quantitatively and qualitative
 **Goal:** Produce evidence and hypotheses that justify subsequent cleaning and feature decisions. EDA is a **diagnosis phase**, not permission to manipulate the whole dataset using learned preprocessing.
 
 ## Course coverage
-- `3 Exploratory data analysis.pdf` (17 pages): EDA goals **pp.2–3 (slides 45–46)**; instances/features/labels **pp.4–6 (47–49)**; data layouts **pp.7–8 (50–51)**; nominal/ordinal/continuous/discrete/binary **pp.9–12 (52–55)**; quality dimensions **pp.13–15 (56–58)**; preprocessing concept **pp.16–17 (59–60)**.
-- `4 data understanding.pdf` (43 pages): qualitative frequencies/count vs pie **pp.1–15 (slides 61–75)**; numerical center (mode, median, mean) **pp.16–28 (76–88)**; outliers **pp.29–30 (89–90)**; dispersion range/IQR/variance/std **pp.31–43 (91–103)**.
-- Closely related: `5 Missing values imputation.pdf` **pp.4–12 (slides 107–115)** provides missingness types; `6 outliers handling.pdf` **pp.2–4 (slides 127–129)** explains actions after detection.
+- [`3 Exploratory data analysis(1).pdf`](../../../course/3%20Exploratory%20data%20analysis(1).pdf) (17 pages): EDA goals **pp.2–3 (slides 45–46)**; instances/features/labels **pp.4–6 (47–49)**; data layouts **pp.7–8 (50–51)**; nominal/ordinal/continuous/discrete/binary **pp.9–12 (52–55)**; quality dimensions **pp.13–15 (56–58)**; preprocessing concept **pp.16–17 (59–60)**.
+- [`4 data understanding(1).pdf`](../../../course/4%20data%20understanding(1).pdf) (43 pages): qualitative frequencies/count vs pie **pp.1–15 (slides 61–75)**; numerical center (mode, median, mean) **pp.16–28 (76–88)**; outliers **pp.29–30 (89–90)**; dispersion range/IQR/variance/std **pp.31–43 (91–103)**.
+- Closely related: [`5 Missing values imputation(1).pdf`](../../../course/5%20Missing%20values%20imputation(1).pdf) **pp.4–12 (slides 107–115)** provides missingness types; [`6 outliers handling(1).pdf`](../../../course/6%20outliers%20handling(1).pdf) **pp.2–4 (slides 127–129)** explains actions after detection.
 
 ## Course-grounded operational sequence
 1. **Describe the data unit and schema:** sample count, features, label definition, row identity, data type, units, language, source, time.
