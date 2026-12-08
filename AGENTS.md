@@ -1,41 +1,45 @@
-# AGENTS.md — Data Mining project instructions for every session
+# Session entrypoint — Data Mining
 
-## Read this context BEFORE proposing work
+> **Instruction for every new session:** Read this file first, then exactly the files below in order. Do **not** infer the current task from legacy discussion or reopen prior dataset decisions.
 
-1. [PROJECT_STATE.md](PROJECT_STATE.md) — **authoritative live status, dataset decision gate, current Drive evidence and immediate next step**. Read afresh every session.
-2. [project.md](project.md) — academic rubric, preferred data structure, planned experiments.
-3. [.agents/skills/INDEX.md](.agents/skills/INDEX.md) — professor-lecture knowledge router; read only relevant `SKILL.md`.
-4. Relevant [dataset audit](research/berkeley-enron-audit.md), [roadmap](research/email-classification-roadmap.md) and [Colab handoff](research/colab-workflow.md) when needed. Historical [candidate research](research/dataset-candidates.md) is **not** a final decision.
+## Minimal reading path
 
-## Non-negotiable project state (2026-12-08)
+1. **[project.md](project.md)** — *fixed professor's rules + accepted academic scope*. Never rewrite the scoring or add unsupported requirements.
+2. **[PLAN.md](PLAN.md)** — *stable notebook phase structure and acceptance criteria*. Never rename/reorder the phase skeleton.
+3. **[CURRENT_STEP.md](CURRENT_STEP.md)** — *last explicit progress checkpoint, verified results and next action*.
+4. **[.agents/skills/INDEX.md](.agents/skills/INDEX.md)** — choose **only the skills relevant to the current phase**; the skills are drawn from the user's professor/course PDFs with page mappings. Use other external references and web research only where needed; **distinguish them from taught content**.
+5. **[notebooks/email_classification.ipynb](notebooks/email_classification.ipynb)** — inspect the **current GitHub source** and section/cell IDs before editing. If the user says a cell was run, check the **saved Google Drive Colab outputs**, not GitHub.
 
-**DATASET CHOICE FROZEN: UC Berkeley annotated Enron (Option B: authentic email-purpose prediction)** for the professor's academic project. It is **not medical data** and makes no lab/radiology transfer claim. The six-class diagnostic has been executed in the Drive Colab. The final **five-class modeling cohort** and split are pending new **P1.7** (and optional **P1.8** private cache) GitHub cells. **No fitting/training/deployment** has occurred.
+**Only if needed for evidence:** [research/berkeley-enron-audit.md](research/berkeley-enron-audit.md). **Do not read by default:** [FUTURE_IDEAS.md](FUTURE_IDEAS.md), [research/archive/](research/archive/).
 
-Professor's `Project.pdf` allows **dataset of choice**, so distinguish academic feasibility from preferred DentalFlow-relevant domain. DentalFlow concerns incoming real **laboratory and radiology** exam result emails/attachments, not supplier invoice routing.
+## Core decisions
 
-## Decisions and dataset safety
+- The professor explicitly allows **a dataset of our choice**. Chosen academic corpus: **UC Berkeley annotated Enron workplace email messages**.
+- **Option B** predicts the **purpose/content of one email**, not sender identity or medical-result categories. Historical business domain is a limitation, not a reason to restart dataset search.
+- Proposed final target: **five classes** Business, Personal/Social (merge 1.2+1.3), Logistics, Employment, Document editing. The **cohort and evaluation split are not yet frozen**. Do not claim a model or unobserved result exists.
+- One email per record; do not expose raw email, attachments, personal addresses or confidential correspondence in public GitHub.
+- Maintain data provenance/label ambiguity/duplicates and leakage controls; preprocess, select, balance and tune using **training folds only**. The final test holdout remains untouched.
 
-- One prediction unit per row: email OR medical document, **never mix units**. Keep labels grounded in real annotation; no invented clinical labels or unvalidated merging of separate-source class corpora.
-- No private clinical/patient data or raw original emails in public GitHub. Verify privacy, access terms, class counts, duplicate groups and provenance before freeze.
-- For controlled MIMIC data, observe credentialing/DUA; never upload/share restricted clinical records into this repository or a public notebook.
-- Do not confuse an email corpus with radiology report passages or other non-email medical note samples.
-- User **accepted Enron despite the medical-domain mismatch** to meet the academic data-mining task; no new dataset search unless explicitly requested. DentalFlow is future motivation only.
-- Perform fitted preprocessing, vectorizer/selection, balancing and tuning **inside training folds** after split is frozen. Don't leak duplicate group members across train/test.
+## Notebook: professional academic artifact, never a chat log
 
-## Notebook and collaboration
+**Canonical unchanged path:** `notebooks/email_classification.ipynb`.
 
-- **Authorized per phase:** update and commit the same canonical GitHub notebook `notebooks/email_classification.ipynb` (no new approval needed). **Do not rewrite unrelated Git files every iteration**; update state/rules only at milestones. Git commits version history; no `_v2`, `_final` copies.
-- Saved **executed** Colab Drive copy: `https://colab.research.google.com/drive/1jSpDoVnMwD_Yo5kqf6W0ZO8RSnd0W8Xj`. It may lag GitHub and its saved outputs do not imply kernel access.
-- Read **actual saved output** for user results via Drive (or uploaded executed notebook); do not infer outcomes from GitHub source.
-- For small changes, send exact cell IDs with **INSERT / REPLACE / REMOVE** and their dependencies; run only changed cells where runtime persists. For large revisions provide a compatible merged notebook. Improve privacy-safe Drive checkpoints when ready.
-- Notebook must be fully graded: precise methods, readable English/French as agreed, empirical tables, plots, interpretations, limitations, and reproducible Colab setup.
-- User preference: **no checkboxes**; preserve artifact filenames/output paths; avoid unnecessary questions and repetitive reruns.
+- Notebook is what **the professor reads**. It must contain **academic context, method, code, real observed tables/figures, interpretations and limitations**.
+- **Never include internal collaboration notes, ChatGPT prompts, Git/Drive sync instructions, 'copy this cell', version commentary, session IDs, task checklists, or unverified experimental conclusions** inside the notebook. Operational instructions live here and in `CURRENT_STEP.md`.
+- **Preserve notebook phase/chapter skeleton and stable cell IDs.** For changes to an existing phase, insert/replace **only necessary cells**; do not duplicate sections. Make the notebook executable top-to-bottom in a clean runtime, apart from legitimate external dataset access.
+- Keep source notebook outputs clear in GitHub unless the user explicitly wants outputs committed; the **executed Drive copy** holds runtime evidence. Do not write raw private data to outputs.
 
-## Files and maintenance
+## Authorized per-phase workflow
 
-- `PROJECT_STATE.md` is the single first entrypoint; update at each **important decision** or phase result.
-- `project.md` is the concise academic scope and rubric; `research/email-classification-roadmap.md` holds detailed future work.
-- `research/berkeley-enron-audit.md` contains the real audit observations; its earlier *no-freeze* opinion was superseded by user's **academic Enron selection**. Cohort/split verification remains open.
-- `research/dataset-candidates.md` preserves older medical-first research **historically**. Do not treat it as the active plan or repeat the old debate.
-- Course skills remain source-based and may be edited only to reflect added actual course knowledge; never attribute external NLP methods to a professor slide without proof.
-- Re-fetch latest GitHub `main` and relevant Drive copy before writing; update only scoped files, no force pushes or unwanted parallel changes.
+1. Inspect relevant skills, current source notebook and actual saved Drive outputs. Develop a **complete current phase**, not isolated speculative fragments.
+2. **After each implementation phase or iteration, update only the same GitHub `.ipynb`** and verify the remote file. No new approval is needed for routine notebook edits.
+3. Tell user exactly which cells to **INSERT / REPLACE / REMOVE** in their already-running Drive Colab, with dependencies and whether previous objects (`df`, `cohort`) can be reused. **Do not ask to rerun the whole notebook** if only new cells are needed.
+4. User executes **one set of changed cells once**, saves Drive; inspect saved outputs, validate, then build the next phase on them. There is **no live Colab kernel access** and no automatic GitHub↔Drive sync. CPU is generally adequate.
+5. **All other GitHub files (`.md`, skills, research)** are **NOT synchronized per iteration**. Modify them only upon the user's explicit instruction or when session/context limits require a durable handoff. `project.md` and `PLAN.md` are meant to remain stable.
+6. Respect parallel changes: re-fetch latest file SHA, make scoped edits, no unrelated deletes or force push. Preserve filenames and paths. Do not present interactive checklists.
+
+## Sources and conflicts
+
+- The authoritative assignment is the exact user-supplied `Project.pdf`, not previous assistant prose. Consult it if scoring/requirements become unclear.
+- Course skills: `dm-foundations` (context/KDD), `dm-eda` (descriptive analysis), `dm-quality` (missing/outliers/duplicates/redundancy), `dm-features` (encoding, dimensionality/selection concepts). **Read exact skill content as relevant**, and do not attribute TF-IDF or model-specific details to a lecture unless supported.
+- `research/archive/` preserves superseded dataset searches, long old plans and decision traces solely for audit/history. It must not override `project.md`, `PLAN.md` or `CURRENT_STEP.md`.
