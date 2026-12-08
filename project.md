@@ -40,7 +40,7 @@ Avoid leakage from duplicates, replies, senders, category folders or topics; cho
 
 ## 4. Implementation phases
 
-**Detailed source of truth:** [research/email-classification-roadmap.md](research/email-classification-roadmap.md).
+**Detailed source of truth:** [research/email-classification-roadmap.md](research/email-classification-roadmap.md). **Runnable graded master notebook:** [notebooks/email_classification.ipynb](notebooks/email_classification.ipynb). **Iteration/handoff workflow:** [research/colab-workflow.md](research/colab-workflow.md).
 
 | Phase | Work package | Acceptance / output |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ Potential future folders: `research/` for verified dataset evidence and `noteboo
 
 - **Academic direction:** real email **purpose/coarse genre** prediction; DentalFlow is motivation for a **separate later adaptation**, not an Enron training label.
 - **Selected primary candidate:** UC Berkeley annotated Enron subset, **pending original archive, label ambiguity, provenance/privacy and independent-group audit**.
-- **Next:** [Phase 1 — complete dataset acquisition and feasibility audit](research/email-classification-roadmap.md#phase-1--original-dataset-acquisition-annotation-audit-and-feasibility-gate-next).
+- **Next:** [Phase 1 — execute the already-authored Colab acquisition/audit notebook and report GO/REVISE/FALLBACK](research/email-classification-roadmap.md#phase-1--original-dataset-acquisition-annotation-audit-and-feasibility-gate-next). The phase's code was fixture-tested locally but has **not** been run on the actual Berkeley archive.
 - **Historical:** MTSamples unsuitable for original lab/radiology classification; previous medical dataset research preserved for traceability.
-- **Not performed:** dataset freeze, feature fitting, baseline model, balancing, Colab implementation, external evaluation, deployment.
+- **Not performed:** actual Berkeley corpus audit, dataset freeze, feature fitting, baseline model, balancing, predictive experiments, external evaluation, deployment. The master Colab notebook exists with only Phase 1 runnable; subsequent sections are marked planned.
 
