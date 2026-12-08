@@ -1,128 +1,71 @@
-# Data Mining × DentalFlow — Interim Project Plan
+# Data Mining — Authentic Email-Purpose Classification
 
-> Status: planning / source intake. Version: 0.1 (2026-12-08). This is the working navigation and decision document, **not** a frozen ML solution.
+> **Status (2026-12-08):** academic direction **agreed**, provisional dataset **not yet audited/frozen**; implementation starts with **Phase 1 dataset acquisition and label-integrity audit**. This is the canonical plan, not a trained model.
 >
-> Current rule: **Do not train, fine-tune, generate synthetic training data, deploy, or choose a final model yet.** Wait for the course documents and complete dataset feasibility analysis first.
+> **Workflow:** complete each implementation phase as one reproducible work package; report its evidence and acceptance gate, commit scoped changes, verify current GitHub `main`, then proceed.
 
-## 1. Purpose and two separate scopes
+## 1. Academic scope versus future DentalFlow transfer
 
-### Academic project (authoritative: Project.pdf, FIGL-3, 2026/2027)
-Apply a justified theoretical/practical Data Mining methodology and submit an organized **Google Colab notebook**. The assignment grades:
-- Context study and feature/data descriptions (2 points).
-- Quantitative and qualitative exploratory data analysis (3 points).
-- Data-quality diagnosis and justified treatment (3 points).
-- Necessary feature selection procedures with justification (3 points).
-- Predictive task definition and at least two algorithms **per chosen task** (1 point).
-- Suitable feature transformation and balancing **if needed** (2 points).
-- Prediction evaluation with suitable metrics (1 point).
-- Detect and mitigate overfitting (2 points).
-- Notebook organization, explanations, figures, tables and reproducibility (3 points).
+### Primary academic task — authoritative: `Project.pdf` (FIGL-3, 2026/2027)
 
-The academic deliverable **does include predictive model experiments eventually**. In this **current planning phase** there is no training or model generation.
+Investigate **classification of the content/purpose (coarse genre) of authentic workplace emails** using a justified KDD/data-mining process. We will study how data understanding, quality treatment, feature representations/selection, class imbalance and overfitting affect generalization.
 
-### Business context (authoritative: Cahier_des_charges_Module_Indexation_Emails_DentalFlow (1).docx)
-DentalFlow manages dental/orthodontic patient records. Its email-indexation module ingests messages and attachments from **medical analysis laboratories and medical imaging/radiology centers**, extracts information, identifies source/patient, normalizes data, applies confidence/quality checks, and routes uncertain cases to human validation.
+**Assignment / points:** context & feature description **2**; quantitative/qualitative EDA **3**; data-quality treatment **3**; justified feature selection **3**; define predictive task and name at least two algorithms for each task **1**; transformation and balancing if needed **2**; evaluation **1**; overfitting detection and mitigation **2**; organized Colab notebook **3** (**20 total**). Deliverable: a supported **Google Colab notebook**.
 
-Relevant functional requirements and sections:
-- EF-07: unrelated/spam/unsupported emails must be flagged or excluded without blocking processing.
-- EF-08 to EF-10: source laboratory/radiology-center recognition, including new senders.
-- EF-11 to EF-13: separate result-bearing messages from acknowledgments/follow-up, remove irrelevant boilerplate.
-- EF-14 to EF-17: heterogeneous attachments and OCR for scanned documents.
-- EF-18 to EF-21: robustness to unfamiliar layouts and safe manual fallback.
-- EF-22 to EF-25: French / Arabic / English and mixed-language documents.
-- EF-26 to EF-29: patient matching with safe handling of ambiguity.
-- EF-33 to EF-36: confidence, configurable review thresholds, manual corrections.
-- Section 9: medical confidentiality; sections 11 and 15: quality and acceptance criteria.
+### Secondary business motivation — DentalFlow requirements (NOT the academic ground truth)
 
-**Boundary correction:** supplier invoices, commercial price lists and generic business-document indexing are **outside the initial DentalFlow scope** (section 3.2). Medical claims, diagnosis, patient matching and clinical decision-making are **not** targets of this academic classifier.
+DentalFlow's initial email-indexing requirements cover **medical laboratories and radiology/imaging centers**: identifying result-bearing messages, handling attachments, uncertain sources and human review. Clinical patient matching, diagnoses, medical integration and email attachment processing are **not** evaluated by this academic classifier.
 
-## 2. Current research hypothesis (provisional)
+**Transfer is a later research/application level:** a future DentalFlow classifier would need genuine, lawfully usable medical emails, separate `lab`/`radiology`/follow-up labels, domain-specific training and fresh validation. **Do not deploy an Enron-trained genre model as though it recognizes medical result emails.** Supplier invoices and generic commercial documents are outside DentalFlow's original scope.
 
-Study whether lightweight, explainable classification of *medical-result email/document types* can benefit from principled EDA, feature transformation, feature selection, class-imbalance handling, cross-validation and overfitting controls.
+## 2. Provisional data and prediction definition
 
-Research focus: **How do preprocessing and feature-selection choices affect generalization, especially for minority categories and unseen sources/layouts?**
+- **Chosen research direction:** Option B — message **content/purpose**, **not sender identity**.
+- **Observation:** one authentic email; not an attachment, a clinical note, or a sender profile.
+- **Primary provisional corpus:** [UC Berkeley Enron Email Analysis](https://bebop.berkeley.edu/enron_email.html), about 1,700 real workplace emails annotated by two people, originally selected with business-related bias. [Original assignment / file convention](https://courses.ischool.berkeley.edu/i290-2/f04/assignments/assignment4.html).
+- **Provisional target:** coarse genre `1.1` company business, `1.2` purely personal, `1.3` personal in professional context, `1.4` logistical arrangements, `1.5` employment arrangements, `1.6` document editing/checking. `1.7` and `1.8` are empty-message genres requiring a documented decision.
+- **IMPORTANT LABEL INTEGRITY:** `.cats` entries can record multiple assignments/vote counts. A path under a coarse-genre folder does not guarantee a unique gold label; inspect cross-label ambiguity and disagreement before committing to multiclass versus multilabel classification. Report usable group/sample counts.
+- **Possible inputs after audit:** message body, subject, selected nonidentifying header metadata if present and nonleaking. Category folders/annotation files/label-related filenames are never model inputs.
+- **Data protection:** historical real emails can include sensitive names/addresses; do not commit unnecessary original messages, private emails, credentials or patient records. Verify source terms, permitted processing and redistribution; record exact dataset revision/checksum.
 
-Potential future use: a small optional classifier before the DentalFlow extraction/human-validation stages. It would **suggest a route**, never directly attach a record to a patient or authorize a medical action.
+**Dataset status:** **PROVISIONAL**, not a final approved dataset. The final unit/label policy/split will be frozen only on passing Phase 1.
 
-## 3. Candidate prediction units and labels — NOT frozen
+## 3. Research question and methodological commitments
 
-Choose **one prediction unit** before choosing datasets; mixing units creates invalid labels:
-- **Email-level**: classify a message (potentially with attachment metadata or extracted text).
-- **Document-level**: classify one attachment or OCR-extracted report. A single email can contain multiple documents.
+**Research question:** *How do data quality, text feature representation, feature selection and class imbalance influence classification and generalization of authentic email-purpose labels?*
 
-Two candidate tasks:
-1. **Document-family classification** (preferred *if labeled data exists*): laboratory analysis result / radiology-imaging report / out-of-scope document.
-2. **Email-triage classification** (fallback *if appropriate email labels exist*): result-bearing laboratory message / result-bearing radiology message / acknowledgment or follow-up without result / unrelated message.
+Potential comparisons: raw vs appropriately cleaned text; count vectors vs TF-IDF; no selection vs statistically selected features; baseline vs justified imbalance handling; simpler vs more regularized models. These are **proposed experiments, not measured conclusions**.
 
-Unknown or low-confidence inputs should trigger a **review/abstain policy**; this is not automatically a properly labeled training class. Source/sender recognition, language detection and patient matching may be later separate tasks, not extra labels forced into one classifier.
+Avoid leakage from duplicates, replies, senders, category folders or topics; choose a duplicate/thread/group-aware evaluation where possible. Fit learned cleaning statistics, vectorizers, encoders, feature selectors, resampling and tuning **inside training folds only**. Do not revisit the final untouched holdout for model choice.
 
-Data requirements: representative labeled examples per class, text or sensible numerical metadata, traceable provenance/usage rights, no sensitive patient identifiers, enough samples for meaningful splits and minority-class validation. Evaluate genuine mixed-language examples only if they are present. Do not assert French/Arabic generalization from English-only training.
+## 4. Implementation phases
 
-## 4. Dataset-selection gate (no final decision before course review)
+**Detailed source of truth:** [research/email-classification-roadmap.md](research/email-classification-roadmap.md).
 
-For each candidate dataset collect: original publisher/link, license/access conditions, original purpose, exact row count, prediction unit, labels and prevalence, per-class counts, text/metadata fields, missing values, duplicates, length/feature skew, possible group or template IDs, language distribution, document-source overlap, privacy risk, and approximate Colab/CPU cost.
+| Phase | Work package | Acceptance / output |
+| --- | --- | --- |
+| **0 — Current** | Plan + GitHub sync | Scope, roadmap and source guidance aligned; no training |
+| **1 — Next** | Original Berkeley archive, parse `.txt` + `.cats`, audit labels/duplicates/privacy | GO / REVISE / FALLBACK report; valid labels and planned split |
+| 2 | Theory, dataset description, qualitative + quantitative EDA | Explained distributions, charts and data dictionary |
+| 3 | Quality remediation + duplicate/group-safe split | Documented treatment and untouched holdout |
+| 4 | Feature representation + selection | Leak-safe feature pipeline and justified comparisons |
+| 5 | Two+ predictive algorithms and imbalance experiments | Comparable controlled validation results |
+| 6 | Evaluation, errors and overfitting | Per-class metrics, learning/gap evidence, one final test |
+| 7 | Colab integration and academic handoff | Fresh-run reproducible notebook with justified analysis |
 
-Candidate **families to research**, not approved datasets:
-- Public de-identified medical report datasets with genuine report-family labels; check whether lab and radiology labels really exist and whether access is permissible.
-- Public document/email datasets with relevance labels; verify whether the labels actually correspond to laboratory/radiology messages.
-- Permissioned or fully de-identified samples from DentalFlow partners *only after formal authorization*, if available.
-- Synthetic/mock reports **only** for parser or integration tests, **not** as evidence of real-world model accuracy.
-- Generic commercial invoice datasets are not primary candidates for the DentalFlow-aligned task.
+**No fitting, sampling, model comparison, or Colab solution during Phase 0/1.** Finish each phase's code + evidence + explanation + verification + scoped Git commit before proceeding.
 
-Dataset can be rejected if it lacks credible labels, makes template/source leakage unavoidable, is heavily generated and unrepresentative, or cannot be used legally. If no suitable data exists, reconsider the prediction task instead of inventing an artificially convenient dataset.
+## 5. Source and dataset research history
 
-Selection criteria: clinical-domain fit, label integrity, actual data-quality opportunities, usable minority-class size, honest generalization test, reproducibility, privacy/license and modest compute.
+Earlier candidate research targeted lab/radiology **documents** to fit DentalFlow directly. The authentic-data and class-label mismatch led us to separate the academic task from deployment context.
 
-## 5. Methodology (academic stages; implementation later)
+- [Previous medical dataset screen](research/dataset-candidates.md) remains as historical evidence, **not active selection guidance**.
+- [MTSamples exact data-quality audit](research/mtsamples-audit.md) found multi-specialty duplicate transcriptions and rejected that dataset for a direct lab/radiology document-family classifier; retain the audit as a methodological lesson.
+- Berkeley Enron is the **active** candidate. If its labels prove unusable, evaluate an alternative **real email dataset with defensible labels**; any fallback may require redefining the academic task and updating this plan.
 
-### Stage 0 — Context & source register
-- Read assignment and DentalFlow requirements; build the problem statement and data dictionary.
-- Read professor's lecture/TD documents **one by one**, preserve course definitions and distinguish them from external methods.
-- Freeze an auditable source register, unresolved questions and terminology.
+## 6. Environments and reproducibility
 
-### Stage 1 — Dataset collection and description
-- Choose prediction unit, label taxonomy and sample provenance.
-- Record shape, column definitions, label frequencies, privacy/license, language, source/template families and class representation.
-- Write a brief theoretical context study.
-
-### Stage 2 — EDA / descriptive knowledge
-- Quantitative: missingness, duplicates, class proportions, word/document lengths, frequency distributions, feature skew, outliers, relationships and redundancy.
-- Qualitative: representative *de-identified* examples, wording/layout variability, boilerplate, language/source differences, OCR noise.
-- Interpret what each observation means; do not perform transformations only because a technique appears in a course.
-- Basic raw-data inventory may describe the source dataset; all **fitted** preprocessing/feature selection and model-driven choices use training data only.
-
-### Stage 3 — Leakage-resistant split and data-quality treatment
-- Reserve **one untouched test set** before fitted cleaning, vectorization, scaling, feature selection, balancing and tuning.
-- Prefer grouping by message thread, document template, sender/source or near-duplicate cluster when possible; keep related examples in one split.
-- Stratify if compatible with groups and the target; document constraints.
-- Fit imputation, normalization and filtering on training folds; apply learned transformations to validation/test without refitting.
-- Investigate removal vs retention of outliers and redundant/correlated features rather than assuming deletion always helps.
-
-### Stage 4 — Feature engineering
-- For text: compare simple word/count representations, TF-IDF and possibly compact hand-engineered metadata features.
-- Consider document length, token counts, language/script indicators and OCR-quality proxies if actually available; examine skew and appropriate transformations for numerical metadata.
-- Compare justified selection methods (e.g. chi-square / mutual information; a wrapper or embedded method only where feasible). Feature extraction is distinct from feature selection.
-- Sparse text is not ordinary continuous tabular data: avoid blanket standardization, naive SMOTE on TF-IDF and unjustified normality assumptions.
-
-### Stage 5 — Predictive experiments (LATER; not part of this planning step)
-- Use at least two justified algorithms for each chosen task. Possible *future candidates*: Multinomial Naive Bayes, Logistic Regression, Linear SVM. Final choice must follow course review and dataset inspection.
-- Compare a reproducible baseline with controlled preprocessing/feature-selection changes.
-- Consider class weighting, random oversampling and other resampling **only inside training folds**, and only if suitable for the representation.
-- Track per-class precision/recall/F1, macro-F1, confusion matrix, accuracy as secondary, calibration/abstention when appropriate.
-- Evaluate training vs validation gaps, regularization/complexity and learning curves; test exactly once after final selection.
-
-### Stage 6 — Interpretation, notebook and limits
-- Explain which features contribute to predictions and where errors concentrate (especially minority classes, unfamiliar sources/languages).
-- State dataset limitations, leakage controls and uncertainty honestly.
-- Produce the **Colab notebook** with Markdown rationale, code, plots, tables and final conclusions.
-- Optional future research: XAI, model packaging, runtime latency, on-device deployment, generative AI, fine-tuning and integrated DentalFlow routing. **Not current deliverables.**
-
-## 6. Execution environments
-
-- Official academic artifact: **Google Colab notebook**.
-- Optional local exploration: Windows/WSL2 on RTX 4050 Laptop 6 GiB VRAM; CPU-friendly scikit-learn pipelines are the default. Do not require GPU for baseline classical ML; use GPU only when justified and after measuring memory.
-- Reproducible seeds, library versions, split strategy, dataset source/checksums, notebook outputs and metrics are essential.
-- Never push real patient data, private emails, credentials or sensitive documents to this **public** repository or public Colab artifacts.
+Final output is a **Google Colab notebook**. Simple Python/scikit-learn and CPU-friendly experiments are preferred; RTX 4050 GPU is optional, not necessary. Record seeds, library versions, source URLs, hashes, split IDs, labels and evaluation choices. No raw email corpora or confidential medical data committed to public GitHub. Professor lectures remain authoritative for taught content; distinguish outside NLP techniques where lecture coverage ends.
 
 ## 7. Knowledge as linked Agent Skills (created 2026-12-08)
 
@@ -145,11 +88,11 @@ Instead of copying the course PDFs or keeping one page for each of the nine uplo
 
 Potential future folders: `research/` for verified dataset evidence and `notebooks/` for the eventual Colab notebook. Create only after a concrete need, and never commit confidential clinical samples.
 
-## 8. Current milestone — Stage 1 dataset feasibility (2026-12-08)
+## 8. Current milestone — Phase 0 completed in planning (2026-12-08)
 
-- **Completed:** Academic `Project.pdf` and DentalFlow business requirements understood; 9 uploaded lecture PDFs consolidated into 4 linked Agent Skills with a source/page-index and collision map in [the skills index](.agents/skills/INDEX.md). Course PDFs are source authority; they were not published to the repository.
-- **Research record:** [dataset-candidates.md](research/dataset-candidates.md) contains a sourced feasibility matrix. Primary current leads: credentialed MIMIC-IV-Ext result blocks and synthetic Meddies PII (not representative of real clinical documents). **MTSamples was audited on 2026-12-08 and rejected as the primary document-type training dataset** because 2,147 distinct transcriptions appear under multiple specialty labels (4,756 records); retain it only as an EDA/label-quality example. See [the audit](research/mtsamples-audit.md).
-- **Key finding:** No verified single *unrestricted authentic* dataset currently matches laboratory/radiology result **emails**, out-of-scope/follow-up messages, and three-language handling. Do not claim task transfer without validating the data.
-- **Unfrozen:** Prediction unit (email/document/result passage), exact class taxonomy, dataset, data split. No baseline experiment, balancing, model training, fine-tuning or deployment performed.
-- **Next decision gate:** Audit Meddies `document_type` labels, real-vs-synthetic provenance, per-language class counts, template repetition and license; independently verify the advertised medical OCR corpus; determine whether any authentic ethically usable lab/radiology document corpus exists. Agree on a valid task/dataset only after those checks.
-- **Future academic phase after approval:** read-only EDA → leakage-resistant split → justified cleaning/feature engineering/resampling on training folds → at least two algorithms, validation, overfitting study → final Colab notebook with explanations/figures.
+- **Academic direction:** real email **purpose/coarse genre** prediction; DentalFlow is motivation for a **separate later adaptation**, not an Enron training label.
+- **Selected primary candidate:** UC Berkeley annotated Enron subset, **pending original archive, label ambiguity, provenance/privacy and independent-group audit**.
+- **Next:** [Phase 1 — complete dataset acquisition and feasibility audit](research/email-classification-roadmap.md#phase-1--original-dataset-acquisition-annotation-audit-and-feasibility-gate-next).
+- **Historical:** MTSamples unsuitable for original lab/radiology classification; previous medical dataset research preserved for traceability.
+- **Not performed:** dataset freeze, feature fitting, baseline model, balancing, Colab implementation, external evaluation, deployment.
+
