@@ -43,7 +43,7 @@ Total: **20 points** based on `Project.pdf`. A phase must contain code, figures 
 ## Current verified status
 
 - Phase 0 project planning complete.
-- Phase 1 notebook cells authored and checked with a **small fabricated fixture** for parsing, overlapping labels, aggregate summaries and JSON output (not actual dataset validation).
+- Phase 1 acquisition and initial parser **executed on 1,702 emails in Colab** using a third-party ZIP mirror; results documented in [berkeley-enron-audit.md](berkeley-enron-audit.md). The **new extended label/duplicate audit** is committed but not yet run. Original source equivalence and dataset freeze remain pending.
 - Full Berkeley dataset not executed/verified in Colab in this chat. The Phase 1 GO/REVISE/FALLBACK gate remains open. Phases 2–7 are placeholders.
 
 **One iteration =** obtain current notebook → run present phase → return results → interpret and revise → update the same Git file → verify `main` → continue.
