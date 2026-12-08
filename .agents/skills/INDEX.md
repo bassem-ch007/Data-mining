@@ -38,27 +38,27 @@ Interpret this as **editorial overlap (0 = independent, 1 = conceptual bridge, 2
 
 | ID | Exact uploaded title | PDF pages | Primary skill | Shared use |
 | --- | --- | ---: | --- | --- |
-| 01 | `01 Course overview.pdf` | 5 | Foundations | high-level academic outline |
-| 02 | `02 Introductory chapter.pdf` | 38 | Foundations | EDA data types, workflow |
-| 03 | `3 Exploratory data analysis.pdf` | 17 | EDA | Foundations definitions, Quality diagnosis |
-| 04 | `4 data understanding.pdf` | 43 | EDA | Quality: skew/outlier detection, Features: scaling signals |
-| 05 | `5 Missing values imputation.pdf` | 22 | Quality | EDA: missingness taxonomy |
-| 06 | `6 outliers handling.pdf` | 11 | Quality | EDA: unusual data |
-| 07 | `7 data smoothing.pdf` | 14 | Quality | EDA: noisy feature diagnosis |
-| 08 | `8 handling redundancy.pdf` | 11 | Quality **and** Features | exact/semantic redundancy, chi-square, Pearson |
-| 09 | `9 features encoding and dimension reduction.pdf` | 22 | Features | EDA type/scale interpretation |
+| 01 | [`01 Course overview(1).pdf`](../../course/01%20Course%20overview(1).pdf) | 5 | Foundations | high-level academic outline |
+| 02 | [`02 Introductory chapter(1).pdf`](../../course/02%20Introductory%20chapter(1).pdf) | 38 | Foundations | EDA data types, workflow |
+| 03 | [`3 Exploratory data analysis(1).pdf`](../../course/3%20Exploratory%20data%20analysis(1).pdf) | 17 | EDA | Foundations definitions, Quality diagnosis |
+| 04 | [`4 data understanding(1).pdf`](../../course/4%20data%20understanding(1).pdf) | 43 | EDA | Quality: skew/outlier detection, Features: scaling signals |
+| 05 | [`5 Missing values imputation(1).pdf`](../../course/5%20Missing%20values%20imputation(1).pdf) | 22 | Quality | EDA: missingness taxonomy |
+| 06 | [`6 outliers handling(1).pdf`](../../course/6%20outliers%20handling(1).pdf) | 11 | Quality | EDA: unusual data |
+| 07 | [`7 data smoothing(1).pdf`](../../course/7%20data%20smoothing(1).pdf) | 14 | Quality | EDA: noisy feature diagnosis |
+| 08 | [`8 handling redundancy(1).pdf`](../../course/8%20handling%20redundancy(1).pdf) | 11 | Quality **and** Features | exact/semantic redundancy, chi-square, Pearson |
+| 09 | [`9 features encoding and dimension reduction(1).pdf`](../../course/9%20features%20encoding%20and%20dimension%20reduction(1).pdf) | 22 | Features | EDA type/scale interpretation |
 
 **Total:** 9 PDFs, 183 PDF pages. Printed *lecture slide numbers* can differ from PDF page indices. Each skill specifies PDF page and, when useful, printed slide number.
 
-**Legal/provenance:** The professor PDFs are not copied into this public GitHub repository; retrieve the original upload through user-provided project resources. If the original is unavailable in a later context, do not invent detailed citations. Version/reference a retrieved copy when authorized.
+**Repository originals:** All nine PDF files are committed byte-for-byte in [`course/`](../../course), using their exact original filenames. The authoritative graded assignment is [`course/Project.pdf`](../../course/Project.pdf). The original slides are primary evidence; the skill summaries are navigation aids. These lecture PDFs are publicly visible in this GitHub repository, so repository visibility and redistribution permissions should be reviewed by its owner.
 
 ## Academic / business context
 
-- [Main project plan](../../project.md): academic `Project.pdf` vs DentalFlow use case, expected stages, constraints and open decisions.
+- [Fixed academic requirements](../../project.md) and [original assignment](../../course/Project.pdf) determine the grading. [Current checkpoint](../../CURRENT_STEP.md) determines progress.
 - DentalFlow initial scope: **laboratory-analysis and radiology-result emails**, not generic supplier invoices/quotations. Scope source: `Cahier_des_charges_Module_Indexation_Emails_DentalFlow (1).docx` section 3.
-- The assignment expects a **Colab notebook**, feature selection, predictive algorithms and assessment. **Planning stage does not include training**.
+- The assignment expects a **Colab notebook**, feature selection, predictive algorithms and evaluation. The selected Enron dataset is in Phase 1 cohort validation; model training starts in a later phase only after evaluation split decisions.
 - Course gap after these nine PDFs: detailed **class balancing**, **predictive algorithm comparisons**, **cross-validation and metric selection**, **overfitting treatments**, and complete feature-selection/extraction algorithms are not yet documented. Record them as pending further course PDFs, or later independent research that is clearly labeled as such.
-- The PDF named `9 features encoding and dimension reduction.pdf` **does not yet contain full dimension-reduction methods**. It ends on dimensionality challenges.
+- The PDF named [`9 features encoding and dimension reduction(1).pdf`](../../course/9%20features%20encoding%20and%20dimension%20reduction(1).pdf) **does not yet contain full dimension-reduction methods**. It ends on dimensionality challenges.
 - Some course equations may contain slide-notation inconsistencies; compare the authoritative slide image and verified implementation reference before applying them. Keep course claims and corrections separate.
 
 ## How to consume future professor PDFs
@@ -71,6 +71,6 @@ Interpret this as **editorial overlap (0 = independent, 1 = conceptual bridge, 2
 6. Keep decisions and dataset research separate from stable course facts. Add a new skill only when it has useful trigger conditions.
 7. Search/open only the most relevant skill first; consult another on high overlap; then inspect original PDFs; use web when current or external facts are actually needed.
 
-## No-training boundary
+## Academic workflow boundary
 
-Do not train or export a classifier, tune balancing, create a Colab solution, publish patient data, or claim deployment until the user freezes the dataset and moves beyond planning. Course revision notes alone do not authorize experiments.
+The **dataset source is selected**; the five-class cohort and leakage-safe split still require validation. Follow [PLAN.md](../../PLAN.md) and [CURRENT_STEP.md](../../CURRENT_STEP.md). Skills provide learning context; they do not replace the observed evidence, give permission to leak data, or justify out-of-phase model fitting.
