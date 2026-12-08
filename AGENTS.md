@@ -19,7 +19,7 @@ Professor's `Project.pdf` allows **dataset of choice**, so distinguish academic 
 - No private clinical/patient data or raw original emails in public GitHub. Verify privacy, access terms, class counts, duplicate groups and provenance before freeze.
 - For controlled MIMIC data, observe credentialing/DUA; never upload/share restricted clinical records into this repository or a public notebook.
 - Do not confuse an email corpus with radiology report passages or other non-email medical note samples.
-- User prefers authentic medical lab/radiology reports or emails with result data; if unavailable, keep the tradeoff explicit rather than claim success.
+- User prefers authentic medical lab reports **OR** radiology reports **OR** emails with result data. **One authentic family may suffice** if it supports meaningful genuine categories; do not invent a lab-vs-radiology task when only radiology exists. If no source is suitable, make the tradeoff explicit.
 - Perform fitted preprocessing, vectorizer/selection, balancing and tuning **inside training folds** after split is frozen. Don't leak duplicate group members across train/test.
 
 ## Notebook and collaboration
