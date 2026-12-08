@@ -11,7 +11,8 @@
 | [PLAN.md](PLAN.md) | Stable seven-phase academic plan and acceptance criteria | Stable |
 | [CURRENT_STEP.md](CURRENT_STEP.md) | Latest documented milestone, evidence, open gates, immediate next action | Explicit sync or important handoff |
 | [notebooks/email_classification.ipynb](notebooks/email_classification.ipynb) | **Professor-facing graded artifact**; same filename, same chapter/phase skeleton | **Every implementation phase** |
-| [.agents/skills/INDEX.md](.agents/skills/INDEX.md) | Router to course-derived knowledge from the supplied teaching PDFs | Source changes only |
+| [.agents/skills/INDEX.md](.agents/skills/INDEX.md) | Router to course-derived skills with exact PDF page references | Source changes only |
+| [course/](course) | **Nine original lecture PDFs + the professor's Project.pdf**, preserved verbatim | Read-only primary references |
 | [research/berkeley-enron-audit.md](research/berkeley-enron-audit.md) | Factual dataset audit and methodological limitations | Only new verified evidence |
 | [FUTURE_IDEAS.md](FUTURE_IDEAS.md) | Optional extensions, **not required or approved work** | Only by request |
 
