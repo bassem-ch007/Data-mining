@@ -1,6 +1,6 @@
 # Data Mining — Authentic Email-Purpose Classification
 
-> **Status (2026-12-08):** academic direction **agreed**, provisional dataset **not yet audited/frozen**; implementation starts with **Phase 1 dataset acquisition and label-integrity audit**. This is the canonical plan, not a trained model.
+> **Status (2026-12-08):** academic direction **agreed**, Berkeley dataset **initially audited in an executed Colab copy but NOT frozen**. The mirror contains 1,702 annotated emails; ambiguity, duplicates, provenance and group-safe evaluation remain open. The revised Phase 1 notebook includes an extended audit; no model has been trained.
 >
 > **Workflow:** complete each implementation phase as one reproducible work package; report its evidence and acceptance gate, commit scoped changes, verify current GitHub `main`, then proceed.
 
@@ -92,7 +92,8 @@ Potential future folders: `research/` for verified dataset evidence and `noteboo
 
 - **Academic direction:** real email **purpose/coarse genre** prediction; DentalFlow is motivation for a **separate later adaptation**, not an Enron training label.
 - **Selected primary candidate:** UC Berkeley annotated Enron subset, **pending original archive, label ambiguity, provenance/privacy and independent-group audit**.
-- **Next:** [Phase 1 — execute the already-authored Colab acquisition/audit notebook and report GO/REVISE/FALLBACK](research/email-classification-roadmap.md#phase-1--original-dataset-acquisition-annotation-audit-and-feasibility-gate-next). The phase's code was fixture-tested locally but has **not** been run on the actual Berkeley archive.
+- **Observed:** [Phase 1 initial execution findings](research/berkeley-enron-audit.md) from a Colab Drive copy: 1,702 `.txt`/`.cats` pairs; 207 multiply assigned genre labels, 111 extra exact-content duplicates, 66 missing subjects, and severe minority class imbalance. Publisher source was not obtained; mirror provenance remains unverified.
+- **Next:** execute the [Phase 1 extended label/duplicate audit](notebooks/email_classification.ipynb) in the revised notebook, then decide GO / REVISE / FALLBACK. **Dataset freeze still pending.**
 - **Historical:** MTSamples unsuitable for original lab/radiology classification; previous medical dataset research preserved for traceability.
-- **Not performed:** actual Berkeley corpus audit, dataset freeze, feature fitting, baseline model, balancing, predictive experiments, external evaluation, deployment. The master Colab notebook exists with only Phase 1 runnable; subsequent sections are marked planned.
+- **Not performed:** verified original Berkeley archive matching, final label/split strategy, dataset freeze, feature fitting, baseline model, balancing, predictive experiments, external evaluation, deployment. The master Colab notebook contains an executed-evidence interpretation and a *new unexecuted extended Phase 1 code cell*; subsequent sections are marked planned.
 
