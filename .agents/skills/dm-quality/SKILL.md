@@ -8,11 +8,11 @@ description: Use when EDA exposes missing/incorrect values, unusual observations
 **Goal:** Link the reason for a quality concern to a minimally destructive correction. The course presents missingness, outliers, smoothing and redundancy as parts of data cleaning.
 
 ## Direct source map
-- `5 Missing values imputation.pdf` (22 pages, course slides 104–125): cleaning overview **pp.1–3**; structural/MCAR/MAR/MNAR **pp.4–12**; Adult-data worked imputation **pp.13–22**.
-- `6 outliers handling.pdf` (11 pages, slides 126–136): outlier definitions and methods **pp.2–4**; Adult-data decisions and before/after plots **pp.5–11**.
-- `7 data smoothing.pdf` (14 pages, slides 137–150): noise diagnosis **pp.2–7**; bin, kernel, locally weighted regression **pp.8–14**.
-- `8 handling redundancy.pdf` (11 pages, slides 151–161): duplicated rows and distortion **pp.2–3**; semantic redundancy **p.4**; chi-square dependence **pp.5–10**; numeric correlation/Pearson **p.11**. This PDF is ALSO an authoritative input to [feature engineering](../dm-features/SKILL.md).
-- Parent course EDA: `3 Exploratory data analysis.pdf` **pp.13–16** and `4 data understanding.pdf` **pp.29–43**.
+- [`5 Missing values imputation(1).pdf`](../../../course/5%20Missing%20values%20imputation(1).pdf) (22 pages, course slides 104–125): cleaning overview **pp.1–3**; structural/MCAR/MAR/MNAR **pp.4–12**; Adult-data worked imputation **pp.13–22**.
+- [`6 outliers handling(1).pdf`](../../../course/6%20outliers%20handling(1).pdf) (11 pages, slides 126–136): outlier definitions and methods **pp.2–4**; Adult-data decisions and before/after plots **pp.5–11**.
+- [`7 data smoothing(1).pdf`](../../../course/7%20data%20smoothing(1).pdf) (14 pages, slides 137–150): noise diagnosis **pp.2–7**; bin, kernel, locally weighted regression **pp.8–14**.
+- [`8 handling redundancy(1).pdf`](../../../course/8%20handling%20redundancy(1).pdf) (11 pages, slides 151–161): duplicated rows and distortion **pp.2–3**; semantic redundancy **p.4**; chi-square dependence **pp.5–10**; numeric correlation/Pearson **p.11**. This PDF is ALSO an authoritative input to [feature engineering](../dm-features/SKILL.md).
+- Parent course EDA: [`3 Exploratory data analysis(1).pdf`](../../../course/3%20Exploratory%20data%20analysis(1).pdf) **pp.13–16** and [`4 data understanding(1).pdf`](../../../course/4%20data%20understanding(1).pdf) **pp.29–43**.
 
 ## Decision pathway
 
