@@ -1,6 +1,6 @@
 # Colab ↔ GitHub ↔ ChatGPT Iteration Protocol
 
-> **Current data decision (2026-12-08):** Phase 1's initial Enron audit ran, but **Enron is not frozen** because it is not a medical lab/radiology source. It remains an academic fallback. See [PROJECT_STATE.md](../PROJECT_STATE.md). Do not rerun the full Enron notebook merely because a source-only GitHub extension exists; resume Enron only if the domain preference is explicitly relaxed. The Drive copy and GitHub source are separate and **not automatically synchronized**.
+> **Current data decision (2026-12-08):** **Enron + Option B selected for the academic project**; proposed five-class modeling cohort/split still await P1.7. The original Drive Colab holds saved outputs, GitHub holds new source cells; **there is no automatic synchronization**. Per user agreement, update and commit the GitHub master notebook after each phase, copy only new/changed labeled cells into Drive and run dependencies only when necessary. See [PROJECT_STATE.md](../PROJECT_STATE.md).
 
 **Agreed 2026-12-08.** Single graded master notebook: [`notebooks/email_classification.ipynb`](../notebooks/email_classification.ipynb). Maintain its **exact filename** throughout. Every meaningful revision is versioned by **Git commits** rather than files named `_v2`, `_final`, etc.
 
