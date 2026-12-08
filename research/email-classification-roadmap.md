@@ -1,12 +1,12 @@
 # Implementation Roadmap — Authentic Email-Purpose Data Mining
 
 **Date:** 2026-12-08  
-**Status:** Phase 0 complete; Phase 1 notebook **authored and tested on a fabricated fixture**, but real Berkeley archive audit **not executed**.  
+**Status:** Phase 0 complete; Phase 1 initial audit **executed in Colab** using a third-party ZIP mirror (1,702 emails). Initial results recorded in [berkeley-enron-audit.md](berkeley-enron-audit.md); **extended audit and dataset-freeze gate remain pending**.  
 **Academic research direction:** classify the **purpose / coarse genre of authentic email messages**.  
 **Primary provisional dataset:** UC Berkeley Enron Email Analysis, an approximately 1,700-message human-annotated subset; final dataset and label mapping depend on Phase 1 audit.  
 **Future transfer context only:** DentalFlow laboratory/radiology-result email triage; not an evaluation claim for the academic Enron classifier.
 
-## Colab execution and Git versioning\n\n- Graded source notebook: [notebooks/email_classification.ipynb](../notebooks/email_classification.ipynb). Phase 1 cells are runnable; Phases 2–7 are intentionally not yet implemented.\n- Run in Colab first, local fallback only for failures. Return the executed notebook and optionally an aggregate JSON, then revise the **same** notebook file.\n- Detailed [Colab ↔ GitHub ↔ ChatGPT workflow](colab-workflow.md), privacy controls and review process.\n- Git commits version the constant filename; do not commit raw Enron email archives or publish private correspondence.\n\n## Source authority and constraints
+## Colab execution and Git versioning\n\n- Graded source notebook: [notebooks/email_classification.ipynb](../notebooks/email_classification.ipynb). Phase 1 acquisition/basic audit has been executed in Colab, and a new extension cell was committed for annotation-vote and duplicate-label analysis. Phases 2–7 are intentionally not yet implemented.\n- Run in Colab first, local fallback only for failures. Return the executed notebook and optionally an aggregate JSON, then revise the **same** notebook file.\n- Detailed [Colab ↔ GitHub ↔ ChatGPT workflow](colab-workflow.md), privacy controls and review process.\n- Git commits version the constant filename; do not commit raw Enron email archives or publish private correspondence.\n\n## Source authority and constraints
 
 - `Project.pdf` (FIGL-3, 2026/2027) determines grading: context and data description **2**; quantitative/qualitative EDA **3**; data-quality treatment **3**; feature selection **3**; predictive task and at least two algorithms **1**; transformation/balancing if needed **2**; evaluation **1**; overfitting investigation/correction **2**; organized Colab **3**. Total **20 points**.
 - Professor lecture PDFs and [linked course skills](../.agents/skills/INDEX.md) govern methods where covered. External methods must be distinguished from course content.
@@ -112,4 +112,4 @@ For **each phase**: (a) inspect course/source support, (b) implement its complet
 - **Done:** 9 course PDFs summarized in four skills; `Project.pdf` and DentalFlow requirements mapped; MTSamples quality audit completed and original direct medical document classification dataset rejected.
 - **Chosen direction:** authentic email-purpose classification, with UC Berkeley Enron **as candidate**, rather than forcing clinical document categories onto nonmatching corpora.
 - **Not yet done:** Berkeley archive audit, final label choice, dataset freeze, split, EDA for selected dataset, fitted preprocessing, training, evaluation, Colab submission.
-- **Immediate next action:** execute the [Phase 1 runnable notebook](../notebooks/email_classification.ipynb) on the **real** Berkeley archive; return safe aggregate results for GO/REVISE/FALLBACK assessment before Phase 2.
+- **Immediate next action:** reopen the updated [Phase 1 notebook](../notebooks/email_classification.ipynb), run the **new extension cell**, and return the saved executed notebook; use [observed audit](berkeley-enron-audit.md) to decide GO/REVISE/FALLBACK before Phase 2.
