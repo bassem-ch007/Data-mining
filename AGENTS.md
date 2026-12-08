@@ -7,7 +7,7 @@
 1. **[project.md](project.md)** — *fixed professor's rules + accepted academic scope*. Never rewrite the scoring or add unsupported requirements.
 2. **[PLAN.md](PLAN.md)** — *stable notebook phase structure and acceptance criteria*. Never rename/reorder the phase skeleton.
 3. **[CURRENT_STEP.md](CURRENT_STEP.md)** — *last explicit progress checkpoint, verified results and next action*.
-4. **[.agents/skills/INDEX.md](.agents/skills/INDEX.md)** — choose **only the skills relevant to the current phase**; the skills are drawn from the user's professor/course PDFs with page mappings. Use other external references and web research only where needed; **distinguish them from taught content**.
+4. **[.agents/skills/INDEX.md](.agents/skills/INDEX.md)** — choose **only the skills relevant to the current phase**. The nine original professor PDFs are stored byte-for-byte in [`course/`](course), and the academic assignment is [`course/Project.pdf`](course/Project.pdf). Read the relevant skill first, then the linked original PDF pages when a precise method or formula is needed; distinguish external/web research from taught material.
 5. **[notebooks/email_classification.ipynb](notebooks/email_classification.ipynb)** — inspect the **current GitHub source** and section/cell IDs before editing. If the user says a cell was run, check the **saved Google Drive Colab outputs**, not GitHub.
 
 **Only if needed for evidence:** [research/berkeley-enron-audit.md](research/berkeley-enron-audit.md). **Do not read by default:** [FUTURE_IDEAS.md](FUTURE_IDEAS.md), [research/archive/](research/archive/).
