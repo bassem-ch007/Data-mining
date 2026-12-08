@@ -3,7 +3,7 @@
 This is the **Data Mining × DentalFlow** academic knowledge repository.
 
 ## Start here — efficient context loading
-1. Read [project.md](project.md) for scope, constraints, phase/status and unanswered decisions.
+1. Read [project.md](project.md) for scope, constraints, phase/status and unanswered decisions; for implementation see [the Colab workflow](research/colab-workflow.md) and [the graded master notebook](notebooks/email_classification.ipynb).
 2. Read [.agents/skills/INDEX.md](.agents/skills/INDEX.md) to select the **one** most relevant skill by task.
 3. Read that skill's `SKILL.md`; follow its related links only if the question crosses methodological stages.
 4. Consult original professor PDFs (when available in project resources) for detailed formulas/figures and verified course page references.
@@ -17,7 +17,7 @@ This is the **Data Mining × DentalFlow** academic knowledge repository.
 - Academic grading requirements are from `Project.pdf`, not from the business specification.
 - **Active academic task:** authentic email-purpose/coarse-genre classification (provisional Berkeley Enron corpus); DentalFlow lab/radiology triage is a **future adaptation**, not an annotation source or current model target. See [the phased roadmap](research/email-classification-roadmap.md).
 - Splits, transformations, selection and balancing must be leakage-resistant when implementation starts.
-- **Phase 0 planning complete; Phase 1 NEXT:** audit dataset provenance, `.txt`/`.cats` annotations, conflicts, class counts, duplicates, rights and split feasibility. Until Phase 1 gate passes: no dataset freeze, model fitting, fine-tuning, deployment or public raw email/patient data.
+- **Phase 0 planning complete; Phase 1 notebook READY, real-data audit NEXT:** audit dataset provenance, `.txt`/`.cats` annotations, conflicts, class counts, duplicates, rights and split feasibility. Until Phase 1 gate passes: no dataset freeze, model fitting, fine-tuning, deployment or public raw email/patient data.
 - When the user provides another course PDF, update appropriate skills and index; never silently overwrite authoritative definitions.
 
 ## Repository path conventions
